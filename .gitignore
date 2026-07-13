@@ -1,6 +1,14 @@
 /.quarto/
 /.cache/
-/_site/
 .DS_Store
 
 **/*.quarto_ipynb
+
+/.github/
+/Makefile
+/VERSION
+/_quarto.yml
+/index.md
+/info.md
+/book/
+/assets/

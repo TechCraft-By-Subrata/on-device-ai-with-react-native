@@ -1,0 +1,282 @@
+[
+  {
+    "objectID": "book/title-page.html#from-ai-basics-to-gemma-4-inference",
+    "href": "book/title-page.html#from-ai-basics-to-gemma-4-inference",
+    "title": "Title Page",
+    "section": "From AI Basics to Gemma 4 Inference",
+    "text": "From AI Basics to Gemma 4 Inference\n\nVersion 0.0.6",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Title Page</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html",
+    "href": "book/course-draft.html",
+    "title": "Course Curriculum",
+    "section": "",
+    "text": "Module 1: What are AI, machine learning and generative AI?\nCourse Title: On-Device AI with React Native: From AI Basics to Gemma 4 Inference Course Sub-Title: Learn AI fundamentals, understand models and inference, and run Gemma 4 E2B directly on a mobile device.\nThis course teaches AI concepts only to the depth required to build and understand the React Native app. It should stay beginner-focused. Beginners do not need transformer mathematics first. They need a clear mental model, followed by a working implementation.\nA good course promises:\nGemma 4 E2B is suitable for this teaching approach because it is part of Google’s smaller, edge-oriented Gemma 4 lineup and supports text, image, and audio input with text output. Google DeepMind also positions Gemma 4 E2B and E4B as efficient open models for mobile and IoT devices, which makes E2B a strong fit for a beginner on-device React Native course.\nThe implementation track for this course should use the custom react-native-gemma package from the RNMastery package workspace.\nThat package should be presented as the primary React Native integration surface for the course.\nAt the course level, students should understand react-native-gemma as the package that gives the app:\nThe course does not need to teach the package internals in depth. It should teach how to use the package correctly inside a beginner-friendly app.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#goal",
+    "href": "book/course-draft.html#goal",
+    "title": "Course Curriculum",
+    "section": "1.1 Goal",
+    "text": "1.1 Goal\nRemove the confusion around commonly used AI terms.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#lessons",
+    "href": "book/course-draft.html#lessons",
+    "title": "Course Curriculum",
+    "section": "1.2 Lessons",
+    "text": "1.2 Lessons\n\nArtificial intelligence in simple language\n\nAI as software that performs tasks requiring some form of intelligence\nTraditional rule-based software versus AI-based software\nExamples:\n\ncalculator\nrecommendation system\nimage classifier\nchatbot\n\n\nAI versus machine learning\n\nAI is the larger field\nMachine learning is one way of building AI\nA machine-learning system learns patterns from examples\n\nTraditional machine learning versus generative AI\n\nClassification predicts a category\nRegression predicts a value\nGenerative AI creates new output\nText generation, image generation, speech and code\n\nWhat is an AI model?\n\nA model is not the complete application\nIt is a learned mathematical system\nThe React Native app provides the UI, storage and controls\nThe model produces predictions",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#beginner-analogy",
+    "href": "book/course-draft.html#beginner-analogy",
+    "title": "Course Curriculum",
+    "section": "1.3 Beginner analogy",
+    "text": "1.3 Beginner analogy\nTraining = studying many examples\n\nModel = what was learned\n\nPrompt = the question\n\nInference = using what was learned to answer",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#demo",
+    "href": "book/course-draft.html#demo",
+    "title": "Course Curriculum",
+    "section": "1.4 Demo",
+    "text": "1.4 Demo\nCompare:\nfunction getResponse(input: string) {\n  if (input === 'hello') {\n    return 'Hi';\n  }\n\n  return 'I do not understand';\n}\nwith a model that can respond to many differently worded requests.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#token",
+    "href": "book/course-draft.html#token",
+    "title": "Course Curriculum",
+    "section": "3.1 Token",
+    "text": "3.1 Token\nA token is a unit of text processed by the model.\nIt is not always:\n\none word\none character\none sentence\n\nFor example:\nReact Native is powerful\nmay be split conceptually into pieces such as:\nReact | Native | is | power | ful\nThe exact split depends on the tokenizer.\n\n3.1.1 Explain why tokens matter\n\nprompt length is measured in tokens\ngenerated output is measured in tokens\nmemory and processing time depend partly on token count\nthe model generates output token by token\n\n\n\n3.1.2 Classroom activity\nShow several sentences and ask students to guess which one probably uses more tokens.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#tokenizer",
+    "href": "book/course-draft.html#tokenizer",
+    "title": "Course Curriculum",
+    "section": "3.2 Tokenizer",
+    "text": "3.2 Tokenizer\nThe tokenizer converts text into numerical token IDs.\n\"Hello React Native\"\n        ↓ tokenizer\n[1841, 9320, 14427]\nThe model does not directly read words as humans do. It operates on numerical representations.\nAlso explain detokenization:\n[1841, 9320, 14427]\n        ↓ detokenizer\n\"Hello React Native\"",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#parameter",
+    "href": "book/course-draft.html#parameter",
+    "title": "Course Curriculum",
+    "section": "3.3 Parameter",
+    "text": "3.3 Parameter\nA parameter is a learned numerical value inside the model.\nYou can describe it as a tiny adjustable setting.\nTraining changes billions of small numerical settings.\n\nThose settings collectively store learned patterns.\nAvoid saying that one parameter stores one fact. Knowledge is distributed across many parameters.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#weight",
+    "href": "book/course-draft.html#weight",
+    "title": "Course Curriculum",
+    "section": "3.4 Weight",
+    "text": "3.4 Weight\nFor a beginner course, explain that weight is a type of model parameter.\nIn everyday AI discussion, people often use weights and parameters almost interchangeably.\nA useful distinction:\nParameter = any learned numerical setting\n\nWeight = a learned value used to influence a calculation\nThe downloadable model file contains these learned weights.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#model-size",
+    "href": "book/course-draft.html#model-size",
+    "title": "Course Curriculum",
+    "section": "3.5 Model size",
+    "text": "3.5 Model size\nExplain three different meanings that beginners often mix up:\n2B parameters\nModel file size on disk\nMemory required while running\nThese are related but not identical.\nA model can have approximately two billion parameters, but its file size depends on how each parameter is stored.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#precision",
+    "href": "book/course-draft.html#precision",
+    "title": "Course Curriculum",
+    "section": "3.6 Precision",
+    "text": "3.6 Precision\nExplain:\n\nFP32\nFP16\nINT8\nINT4\n\nUse a simple analogy:\n32-bit value = storing a number with more detail\n4-bit value  = storing a rougher, compressed version\nLower precision can reduce:\n\nmodel file size\nmemory usage\ncomputational cost\n\nBut it may affect accuracy or output quality.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#quantization",
+    "href": "book/course-draft.html#quantization",
+    "title": "Course Curriculum",
+    "section": "3.7 Quantization",
+    "text": "3.7 Quantization\nQuantization converts model weights into a lower-precision representation.\nOriginal model weights\n        ↓ quantization\nSmaller and more device-friendly weights\nExplain that quantization is not ZIP compression. The model still performs calculations using the transformed numerical representation.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#context-window",
+    "href": "book/course-draft.html#context-window",
+    "title": "Course Curriculum",
+    "section": "3.8 Context window",
+    "text": "3.8 Context window\nThe context window is the maximum amount of tokenised information the model can consider during a request.\nIt may include:\n\nsystem instructions\nchat history\ncurrent user prompt\ndocuments or retrieved text\ngenerated output, depending on the runtime\n\nUse the whiteboard analogy:\n\nThe context window is the model’s working whiteboard. When it becomes full, old material must be removed, summarised or replaced.\n\nGemma 4 supports context windows of up to 256K tokens at the model-family level, but an actual mobile deployment may use lower limits because of runtime and memory constraints. ([Google AI for Developers][1])",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#prompt",
+    "href": "book/course-draft.html#prompt",
+    "title": "Course Curriculum",
+    "section": "3.9 Prompt",
+    "text": "3.9 Prompt\nA prompt is the input supplied to the model.\nTeach that a prompt can contain:\n\ninstruction\ncontext\nuser data\nexamples\nexpected output format\nconstraints",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#inference",
+    "href": "book/course-draft.html#inference",
+    "title": "Course Curriculum",
+    "section": "3.10 Inference",
+    "text": "3.10 Inference\nInference means running a trained model to obtain an output.\nPrompt\n  ↓\nTokenization\n  ↓\nModel computation\n  ↓\nGenerated tokens\n  ↓\nVisible response\nImportant distinction:\nTraining changes the model.\n\nInference uses the model.\nThe course app performs inference. It does not train Gemma.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#latency",
+    "href": "book/course-draft.html#latency",
+    "title": "Course Curriculum",
+    "section": "3.11 Latency",
+    "text": "3.11 Latency\nLatency is how long the user waits.\nTeach two useful measurements:\n\n3.11.1 Time to first token\nTime from pressing Send until the first generated token appears.\n\n\n3.11.2 Total generation time\nTime from pressing Send until the complete response is produced.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#tokens-per-second",
+    "href": "book/course-draft.html#tokens-per-second",
+    "title": "Course Curriculum",
+    "section": "3.12 Tokens per second",
+    "text": "3.12 Tokens per second\nTokens per second measures generation speed.\nGenerated tokens ÷ generation time\nExample:\n60 generated tokens in 12 seconds\n= 5 tokens per second\nExplain that higher tokens per second generally feels faster, but response quality also matters.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#throughput",
+    "href": "book/course-draft.html#throughput",
+    "title": "Course Curriculum",
+    "section": "3.13 Throughput",
+    "text": "3.13 Throughput\nFor a beginner mobile course, distinguish it briefly from latency:\n\nLatency: how long one request takes\nThroughput: how much work the system completes over time\n\nThroughput matters more in servers handling many users. On a phone, latency and battery impact are usually more noticeable.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#temperature",
+    "href": "book/course-draft.html#temperature",
+    "title": "Course Curriculum",
+    "section": "3.14 Temperature",
+    "text": "3.14 Temperature\nTemperature influences output randomness.\n\nLower temperature: more predictable\nHigher temperature: more varied\nIt does not make the model literally smarter",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#hallucination",
+    "href": "book/course-draft.html#hallucination",
+    "title": "Course Curriculum",
+    "section": "3.15 Hallucination",
+    "text": "3.15 Hallucination\nA hallucination is a confident-looking response that is unsupported, fabricated or incorrect.\nExplain:\n\nThe model generates likely text. It does not automatically verify every statement against reality.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#training",
+    "href": "book/course-draft.html#training",
+    "title": "Course Curriculum",
+    "section": "5.1 Training",
+    "text": "5.1 Training\n\nStarts with a model architecture\nUses huge datasets\nAdjusts model parameters\nRequires substantial computation\nProduces learned weights",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#fine-tuning",
+    "href": "book/course-draft.html#fine-tuning",
+    "title": "Course Curriculum",
+    "section": "5.2 Fine-tuning",
+    "text": "5.2 Fine-tuning\n\nStarts with an already trained model\nFurther adjusts it for a task or domain\nCan improve style or task performance\nStill requires a training pipeline",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#inference-1",
+    "href": "book/course-draft.html#inference-1",
+    "title": "Course Curriculum",
+    "section": "5.3 Inference",
+    "text": "5.3 Inference\n\nLoads existing weights\nAccepts an input\nProduces an output\nThis is what the mobile app performs\n\nGoogle describes fine-tuning as modifying model behaviour for a specific task or domain by changing its weights. ([Google AI for Developers][3])\n\n5.3.1 Comparison\n\n\n\nProcess\nChanges weights?\nUsed in course app?\n\n\n\n\nPre-training\nYes\nNo\n\n\nFine-tuning\nYes\nNo\n\n\nInference\nNo\nYes\n\n\nPrompt engineering\nNo\nYes",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#cloud-inference",
+    "href": "book/course-draft.html#cloud-inference",
+    "title": "Course Curriculum",
+    "section": "6.1 Cloud inference",
+    "text": "6.1 Cloud inference\nReact Native app\n      ↓ internet\nCloud API\n      ↓\nLarge hosted model\n      ↓\nResponse",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#on-device-inference",
+    "href": "book/course-draft.html#on-device-inference",
+    "title": "Course Curriculum",
+    "section": "6.2 On-device inference",
+    "text": "6.2 On-device inference\nReact Native app\n      ↓\nModel stored on phone\n      ↓\nLocal inference runtime\n      ↓\nResponse",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#compare-them",
+    "href": "book/course-draft.html#compare-them",
+    "title": "Course Curriculum",
+    "section": "6.3 Compare them",
+    "text": "6.3 Compare them\n\n\n\n\n\n\n\n\nConcern\nCloud model\nOn-device model\n\n\n\n\nInternet\nUsually required\nCan work offline\n\n\nData movement\nSent to a server\nCan remain on device\n\n\nModel capability\nOften larger\nUsually smaller\n\n\nAPI cost\nOften usage-based\nNo per-request cloud fee\n\n\nInitial app/model size\nSmaller\nLarger\n\n\nDevice load\nLow\nCPU/GPU/NPU usage\n\n\nBattery impact\nLower locally\nCan be significant\n\n\nUpdates\nServer controlled\nApp/model update required\n\n\nLatency\nIncludes network\nNo network, but local compute\n\n\n\nEfficient on-device inference runtimes are designed to execute models on edge devices such as phones and embedded systems.\n\n6.3.1 Important teaching point\nOn-device does not automatically mean:\n\ninstant\nperfectly private\nfree of security risks\nsuitable for every phone\n\nThe app may still log prompts, synchronise data or use analytics unless deliberately designed not to.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#project-offline-ai-assistant-with-gemma-4-e2b",
+    "href": "book/course-draft.html#project-offline-ai-assistant-with-gemma-4-e2b",
+    "title": "Course Curriculum",
+    "section": "22.1 Project: Offline AI Assistant with Gemma 4 E2B",
+    "text": "22.1 Project: Offline AI Assistant with Gemma 4 E2B\n\n22.1.1 Required features\n\nmodel download screen\nprogress and model status\nmodel loading\nprompt input\nstreamed response\nstop generation\ngeneration settings\nchat history\nclear conversation\nperformance metrics\noffline indicator\nerror handling\nprivacy notice",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  }
+]

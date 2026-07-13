@@ -1,6 +1,4 @@
----
-title: "Course Curriculum"
----
+# Course Curriculum
 
 Course Title: On-Device AI with React Native: From AI Basics to Gemma 4 Inference
 Course Sub-Title: Learn AI fundamentals, understand models and inference, and run Gemma 4 E2B directly on a mobile device.
@@ -13,11 +11,7 @@ A good course promises:
 
 Gemma 4 E2B is suitable for this teaching approach because it is part of Google’s smaller, edge-oriented Gemma 4 lineup and supports text, image, and audio input with text output. Google DeepMind also positions Gemma 4 E2B and E4B as efficient open models for mobile and IoT devices, which makes E2B a strong fit for a beginner on-device React Native course.
 
-The implementation track for this course should use the custom `react-native-gemma` package from:
-
-```text
-/Users/subratakumardas/ai/tcbs-course/rnmastery/packages/react-native-gemma
-```
+The implementation track for this course should use the custom `react-native-gemma` package from the RNMastery package workspace.
 
 That package should be presented as the primary React Native integration surface for the course.
 

@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Course Curriculum – On-Device AI with React Native</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../book/title-page.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ae5bfd2a28a766e8842bcde6b84df935.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../book/course-draft.html"><span class="chapter-title">Course Curriculum</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">On-Device AI with React Native</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Cover</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../book/title-page.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Title Page</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../book/course-draft.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Course Curriculum</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#module-1-what-are-ai-machine-learning-and-generative-ai" id="toc-module-1-what-are-ai-machine-learning-and-generative-ai" class="nav-link active" data-scroll-target="#module-1-what-are-ai-machine-learning-and-generative-ai">Module 1: What are AI, machine learning and generative AI?</a>
+  <ul class="collapse">
+  <li><a href="#goal" id="toc-goal" class="nav-link" data-scroll-target="#goal">1.1 Goal</a></li>
+  <li><a href="#lessons" id="toc-lessons" class="nav-link" data-scroll-target="#lessons">1.2 Lessons</a></li>
+  <li><a href="#beginner-analogy" id="toc-beginner-analogy" class="nav-link" data-scroll-target="#beginner-analogy">1.3 Beginner analogy</a></li>
+  <li><a href="#demo" id="toc-demo" class="nav-link" data-scroll-target="#demo">1.4 Demo</a></li>
+  </ul></li>
+  <li><a href="#module-2-what-is-a-language-model" id="toc-module-2-what-is-a-language-model" class="nav-link" data-scroll-target="#module-2-what-is-a-language-model">Module 2: What is a language model?</a>
+  <ul class="collapse">
+  <li><a href="#goal-1" id="toc-goal-1" class="nav-link" data-scroll-target="#goal-1">2.1 Goal</a></li>
+  <li><a href="#lessons-1" id="toc-lessons-1" class="nav-link" data-scroll-target="#lessons-1">2.2 Lessons</a></li>
+  <li><a href="#practical-exercise" id="toc-practical-exercise" class="nav-link" data-scroll-target="#practical-exercise">2.3 Practical exercise</a></li>
+  </ul></li>
+  <li><a href="#module-3-the-essential-ai-vocabulary" id="toc-module-3-the-essential-ai-vocabulary" class="nav-link" data-scroll-target="#module-3-the-essential-ai-vocabulary">Module 3: The essential AI vocabulary</a>
+  <ul class="collapse">
+  <li><a href="#token" id="toc-token" class="nav-link" data-scroll-target="#token">3.1 Token</a>
+  <ul class="collapse">
+  <li><a href="#explain-why-tokens-matter" id="toc-explain-why-tokens-matter" class="nav-link" data-scroll-target="#explain-why-tokens-matter">3.1.1 Explain why tokens matter</a></li>
+  <li><a href="#classroom-activity" id="toc-classroom-activity" class="nav-link" data-scroll-target="#classroom-activity">3.1.2 Classroom activity</a></li>
+  </ul></li>
+  <li><a href="#tokenizer" id="toc-tokenizer" class="nav-link" data-scroll-target="#tokenizer">3.2 Tokenizer</a></li>
+  <li><a href="#parameter" id="toc-parameter" class="nav-link" data-scroll-target="#parameter">3.3 Parameter</a></li>
+  <li><a href="#weight" id="toc-weight" class="nav-link" data-scroll-target="#weight">3.4 Weight</a></li>
+  <li><a href="#model-size" id="toc-model-size" class="nav-link" data-scroll-target="#model-size">3.5 Model size</a></li>
+  <li><a href="#precision" id="toc-precision" class="nav-link" data-scroll-target="#precision">3.6 Precision</a></li>
+  <li><a href="#quantization" id="toc-quantization" class="nav-link" data-scroll-target="#quantization">3.7 Quantization</a></li>
+  <li><a href="#context-window" id="toc-context-window" class="nav-link" data-scroll-target="#context-window">3.8 Context window</a></li>
+  <li><a href="#prompt" id="toc-prompt" class="nav-link" data-scroll-target="#prompt">3.9 Prompt</a></li>
+  <li><a href="#inference" id="toc-inference" class="nav-link" data-scroll-target="#inference">3.10 Inference</a></li>
+  <li><a href="#latency" id="toc-latency" class="nav-link" data-scroll-target="#latency">3.11 Latency</a>
+  <ul class="collapse">
+  <li><a href="#time-to-first-token" id="toc-time-to-first-token" class="nav-link" data-scroll-target="#time-to-first-token">3.11.1 Time to first token</a></li>
+  <li><a href="#total-generation-time" id="toc-total-generation-time" class="nav-link" data-scroll-target="#total-generation-time">3.11.2 Total generation time</a></li>
+  </ul></li>
+  <li><a href="#tokens-per-second" id="toc-tokens-per-second" class="nav-link" data-scroll-target="#tokens-per-second">3.12 Tokens per second</a></li>
+  <li><a href="#throughput" id="toc-throughput" class="nav-link" data-scroll-target="#throughput">3.13 Throughput</a></li>
+  <li><a href="#temperature" id="toc-temperature" class="nav-link" data-scroll-target="#temperature">3.14 Temperature</a></li>
+  <li><a href="#hallucination" id="toc-hallucination" class="nav-link" data-scroll-target="#hallucination">3.15 Hallucination</a></li>
+  </ul></li>
+  <li><a href="#module-4-how-text-generation-works" id="toc-module-4-how-text-generation-works" class="nav-link" data-scroll-target="#module-4-how-text-generation-works">Module 4: How text generation works</a>
+  <ul class="collapse">
+  <li><a href="#goal-2" id="toc-goal-2" class="nav-link" data-scroll-target="#goal-2">4.1 Goal</a></li>
+  <li><a href="#lessons-2" id="toc-lessons-2" class="nav-link" data-scroll-target="#lessons-2">4.2 Lessons</a></li>
+  <li><a href="#explain-without-overclaiming" id="toc-explain-without-overclaiming" class="nav-link" data-scroll-target="#explain-without-overclaiming">4.3 Explain without overclaiming</a></li>
+  <li><a href="#optional-visual-lesson" id="toc-optional-visual-lesson" class="nav-link" data-scroll-target="#optional-visual-lesson">4.4 Optional visual lesson</a></li>
+  </ul></li>
+  <li><a href="#module-5-training-fine-tuning-and-inference" id="toc-module-5-training-fine-tuning-and-inference" class="nav-link" data-scroll-target="#module-5-training-fine-tuning-and-inference">Module 5: Training, fine-tuning and inference</a>
+  <ul class="collapse">
+  <li><a href="#goal-3" id="toc-goal-3" class="nav-link" data-scroll-target="#goal-3">5.0.1 Goal</a></li>
+  <li><a href="#training" id="toc-training" class="nav-link" data-scroll-target="#training">5.1 Training</a></li>
+  <li><a href="#fine-tuning" id="toc-fine-tuning" class="nav-link" data-scroll-target="#fine-tuning">5.2 Fine-tuning</a></li>
+  <li><a href="#inference-1" id="toc-inference-1" class="nav-link" data-scroll-target="#inference-1">5.3 Inference</a>
+  <ul class="collapse">
+  <li><a href="#comparison" id="toc-comparison" class="nav-link" data-scroll-target="#comparison">5.3.1 Comparison</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#module-6-cloud-ai-versus-on-device-ai" id="toc-module-6-cloud-ai-versus-on-device-ai" class="nav-link" data-scroll-target="#module-6-cloud-ai-versus-on-device-ai">Module 6: Cloud AI versus on-device AI</a>
+  <ul class="collapse">
+  <li><a href="#goal-4" id="toc-goal-4" class="nav-link" data-scroll-target="#goal-4">6.0.1 Goal</a></li>
+  <li><a href="#cloud-inference" id="toc-cloud-inference" class="nav-link" data-scroll-target="#cloud-inference">6.1 Cloud inference</a></li>
+  <li><a href="#on-device-inference" id="toc-on-device-inference" class="nav-link" data-scroll-target="#on-device-inference">6.2 On-device inference</a></li>
+  <li><a href="#compare-them" id="toc-compare-them" class="nav-link" data-scroll-target="#compare-them">6.3 Compare them</a>
+  <ul class="collapse">
+  <li><a href="#important-teaching-point" id="toc-important-teaching-point" class="nav-link" data-scroll-target="#important-teaching-point">6.3.1 Important teaching point</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#module-7-understanding-the-mobile-ai-stack" id="toc-module-7-understanding-the-mobile-ai-stack" class="nav-link" data-scroll-target="#module-7-understanding-the-mobile-ai-stack">Module 7: Understanding the mobile AI stack</a>
+  <ul class="collapse">
+  <li><a href="#goal-5" id="toc-goal-5" class="nav-link" data-scroll-target="#goal-5">7.1 Goal</a></li>
+  <li><a href="#explain-the-responsibilities" id="toc-explain-the-responsibilities" class="nav-link" data-scroll-target="#explain-the-responsibilities">7.2 Explain the responsibilities</a></li>
+  </ul></li>
+  <li><a href="#module-8-project-planning-and-device-requirements" id="toc-module-8-project-planning-and-device-requirements" class="nav-link" data-scroll-target="#module-8-project-planning-and-device-requirements">Module 8: Project planning and device requirements</a>
+  <ul class="collapse">
+  <li><a href="#lessons-3" id="toc-lessons-3" class="nav-link" data-scroll-target="#lessons-3">8.1 Lessons</a></li>
+  <li><a href="#deliverable" id="toc-deliverable" class="nav-link" data-scroll-target="#deliverable">8.2 Deliverable</a></li>
+  </ul></li>
+  <li><a href="#module-9-create-the-react-native-project" id="toc-module-9-create-the-react-native-project" class="nav-link" data-scroll-target="#module-9-create-the-react-native-project">Module 9: Create the React Native project</a>
+  <ul class="collapse">
+  <li><a href="#lessons-4" id="toc-lessons-4" class="nav-link" data-scroll-target="#lessons-4">9.1 Lessons</a></li>
+  <li><a href="#teaching-strategy" id="toc-teaching-strategy" class="nav-link" data-scroll-target="#teaching-strategy">9.2 Teaching strategy</a></li>
+  </ul></li>
+  <li><a href="#module-10-model-acquisition-and-lifecycle" id="toc-module-10-model-acquisition-and-lifecycle" class="nav-link" data-scroll-target="#module-10-model-acquisition-and-lifecycle">Module 10: Model acquisition and lifecycle</a>
+  <ul class="collapse">
+  <li><a href="#goal-6" id="toc-goal-6" class="nav-link" data-scroll-target="#goal-6">10.1 Goal</a></li>
+  <li><a href="#lessons-5" id="toc-lessons-5" class="nav-link" data-scroll-target="#lessons-5">10.2 Lessons</a></li>
+  <li><a href="#suggested-app-states" id="toc-suggested-app-states" class="nav-link" data-scroll-target="#suggested-app-states">10.3 Suggested app states</a></li>
+  <li><a href="#ux-lessons" id="toc-ux-lessons" class="nav-link" data-scroll-target="#ux-lessons">10.4 UX lessons</a></li>
+  </ul></li>
+  <li><a href="#module-11-load-gemma-4-e2b" id="toc-module-11-load-gemma-4-e2b" class="nav-link" data-scroll-target="#module-11-load-gemma-4-e2b">Module 11: Load Gemma 4 E2B</a>
+  <ul class="collapse">
+  <li><a href="#lessons-6" id="toc-lessons-6" class="nav-link" data-scroll-target="#lessons-6">11.1 Lessons</a></li>
+  <li><a href="#explain-two-different-operations" id="toc-explain-two-different-operations" class="nav-link" data-scroll-target="#explain-two-different-operations">11.2 Explain two different operations</a></li>
+  <li><a href="#practical-exercise-1" id="toc-practical-exercise-1" class="nav-link" data-scroll-target="#practical-exercise-1">11.3 Practical exercise</a></li>
+  </ul></li>
+  <li><a href="#module-12-build-the-first-inference-screen" id="toc-module-12-build-the-first-inference-screen" class="nav-link" data-scroll-target="#module-12-build-the-first-inference-screen">Module 12: Build the first inference screen</a>
+  <ul class="collapse">
+  <li><a href="#minimum-interface" id="toc-minimum-interface" class="nav-link" data-scroll-target="#minimum-interface">12.1 Minimum interface</a></li>
+  <li><a href="#flow" id="toc-flow" class="nav-link" data-scroll-target="#flow">12.2 Flow</a></li>
+  <li><a href="#suggested-first-prompts" id="toc-suggested-first-prompts" class="nav-link" data-scroll-target="#suggested-first-prompts">12.3 Suggested first prompts</a></li>
+  <li><a href="#avoid-initially" id="toc-avoid-initially" class="nav-link" data-scroll-target="#avoid-initially">12.4 Avoid initially</a></li>
+  </ul></li>
+  <li><a href="#module-13-streaming-token-output" id="toc-module-13-streaming-token-output" class="nav-link" data-scroll-target="#module-13-streaming-token-output">Module 13: Streaming token output</a>
+  <ul class="collapse">
+  <li><a href="#goal-7" id="toc-goal-7" class="nav-link" data-scroll-target="#goal-7">13.1 Goal</a></li>
+  <li><a href="#lessons-7" id="toc-lessons-7" class="nav-link" data-scroll-target="#lessons-7">13.2 Lessons</a></li>
+  <li><a href="#mental-model" id="toc-mental-model" class="nav-link" data-scroll-target="#mental-model">13.3 Mental model</a></li>
+  <li><a href="#important-react-native-topic" id="toc-important-react-native-topic" class="nav-link" data-scroll-target="#important-react-native-topic">13.4 Important React Native topic</a></li>
+  </ul></li>
+  <li><a href="#module-14-measure-inference-performance" id="toc-module-14-measure-inference-performance" class="nav-link" data-scroll-target="#module-14-measure-inference-performance">Module 14: Measure inference performance</a>
+  <ul class="collapse">
+  <li><a href="#metrics" id="toc-metrics" class="nav-link" data-scroll-target="#metrics">14.1 Metrics</a></li>
+  <li><a href="#example-result-card" id="toc-example-result-card" class="nav-link" data-scroll-target="#example-result-card">14.2 Example result card</a></li>
+  <li><a href="#teach-warm-and-cold-runs" id="toc-teach-warm-and-cold-runs" class="nav-link" data-scroll-target="#teach-warm-and-cold-runs">14.3 Teach warm and cold runs</a></li>
+  <li><a href="#experiment" id="toc-experiment" class="nav-link" data-scroll-target="#experiment">14.4 Experiment</a></li>
+  </ul></li>
+  <li><a href="#module-15-generation-controls" id="toc-module-15-generation-controls" class="nav-link" data-scroll-target="#module-15-generation-controls">Module 15: Generation controls</a>
+  <ul class="collapse">
+  <li><a href="#lessons-8" id="toc-lessons-8" class="nav-link" data-scroll-target="#lessons-8">15.1 Lessons</a></li>
+  <li><a href="#beginner-friendly-demonstrations" id="toc-beginner-friendly-demonstrations" class="nav-link" data-scroll-target="#beginner-friendly-demonstrations">15.2 Beginner-friendly demonstrations</a></li>
+  </ul></li>
+  <li><a href="#module-16-prompt-engineering-for-small-on-device-models" id="toc-module-16-prompt-engineering-for-small-on-device-models" class="nav-link" data-scroll-target="#module-16-prompt-engineering-for-small-on-device-models">Module 16: Prompt engineering for small on-device models</a>
+  <ul class="collapse">
+  <li><a href="#goal-8" id="toc-goal-8" class="nav-link" data-scroll-target="#goal-8">16.1 Goal</a></li>
+  <li><a href="#lessons-9" id="toc-lessons-9" class="nav-link" data-scroll-target="#lessons-9">16.2 Lessons</a></li>
+  <li><a href="#weak-prompt" id="toc-weak-prompt" class="nav-link" data-scroll-target="#weak-prompt">16.3 Weak prompt</a></li>
+  <li><a href="#better-prompt" id="toc-better-prompt" class="nav-link" data-scroll-target="#better-prompt">16.4 Better prompt</a></li>
+  <li><a href="#small-model-lesson" id="toc-small-model-lesson" class="nav-link" data-scroll-target="#small-model-lesson">16.5 Small-model lesson</a></li>
+  </ul></li>
+  <li><a href="#module-17-build-a-proper-chat-experience" id="toc-module-17-build-a-proper-chat-experience" class="nav-link" data-scroll-target="#module-17-build-a-proper-chat-experience">Module 17: Build a proper chat experience</a>
+  <ul class="collapse">
+  <li><a href="#lessons-10" id="toc-lessons-10" class="nav-link" data-scroll-target="#lessons-10">17.1 Lessons</a></li>
+  <li><a href="#suggested-data-model" id="toc-suggested-data-model" class="nav-link" data-scroll-target="#suggested-data-model">17.2 Suggested data model</a></li>
+  <li><a href="#context-lesson" id="toc-context-lesson" class="nav-link" data-scroll-target="#context-lesson">17.3 Context lesson</a></li>
+  </ul></li>
+  <li><a href="#module-18-errors-and-debugging" id="toc-module-18-errors-and-debugging" class="nav-link" data-scroll-target="#module-18-errors-and-debugging">Module 18: Errors and debugging</a>
+  <ul class="collapse">
+  <li><a href="#common-errors" id="toc-common-errors" class="nav-link" data-scroll-target="#common-errors">18.1 Common errors</a></li>
+  <li><a href="#debugging-layers" id="toc-debugging-layers" class="nav-link" data-scroll-target="#debugging-layers">18.2 Debugging layers</a></li>
+  <li><a href="#add-a-diagnostics-screen" id="toc-add-a-diagnostics-screen" class="nav-link" data-scroll-target="#add-a-diagnostics-screen">18.3 Add a diagnostics screen</a></li>
+  </ul></li>
+  <li><a href="#module-19-performance-and-mobile-constraints" id="toc-module-19-performance-and-mobile-constraints" class="nav-link" data-scroll-target="#module-19-performance-and-mobile-constraints">Module 19: Performance and mobile constraints</a>
+  <ul class="collapse">
+  <li><a href="#lessons-11" id="toc-lessons-11" class="nav-link" data-scroll-target="#lessons-11">19.1 Lessons</a></li>
+  <li><a href="#explain-kv-cache-simply" id="toc-explain-kv-cache-simply" class="nav-link" data-scroll-target="#explain-kv-cache-simply">19.2 Explain KV cache simply</a></li>
+  <li><a href="#optimisation-decisions" id="toc-optimisation-decisions" class="nav-link" data-scroll-target="#optimisation-decisions">19.3 Optimisation decisions</a></li>
+  </ul></li>
+  <li><a href="#module-20-privacy-security-and-responsible-ai" id="toc-module-20-privacy-security-and-responsible-ai" class="nav-link" data-scroll-target="#module-20-privacy-security-and-responsible-ai">Module 20: Privacy, security and responsible AI</a>
+  <ul class="collapse">
+  <li><a href="#lessons-12" id="toc-lessons-12" class="nav-link" data-scroll-target="#lessons-12">20.1 Lessons</a></li>
+  <li><a href="#important-principle" id="toc-important-principle" class="nav-link" data-scroll-target="#important-principle">20.2 Important principle</a></li>
+  <li><a href="#student-exercise" id="toc-student-exercise" class="nav-link" data-scroll-target="#student-exercise">20.3 Student exercise</a></li>
+  </ul></li>
+  <li><a href="#module-21-add-a-practical-use-case" id="toc-module-21-add-a-practical-use-case" class="nav-link" data-scroll-target="#module-21-add-a-practical-use-case">Module 21: Add a practical use case</a>
+  <ul class="collapse">
+  <li><a href="#features" id="toc-features" class="nav-link" data-scroll-target="#features">21.1 Features</a></li>
+  <li><a href="#guardrails" id="toc-guardrails" class="nav-link" data-scroll-target="#guardrails">21.2 Guardrails</a></li>
+  </ul></li>
+  <li><a href="#module-22-final-project" id="toc-module-22-final-project" class="nav-link" data-scroll-target="#module-22-final-project">Module 22: Final project</a>
+  <ul class="collapse">
+  <li><a href="#project-offline-ai-assistant-with-gemma-4-e2b" id="toc-project-offline-ai-assistant-with-gemma-4-e2b" class="nav-link" data-scroll-target="#project-offline-ai-assistant-with-gemma-4-e2b">22.1 Project: Offline AI Assistant with Gemma 4 E2B</a>
+  <ul class="collapse">
+  <li><a href="#required-features" id="toc-required-features" class="nav-link" data-scroll-target="#required-features">22.1.1 Required features</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Course Curriculum</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Course Title: On-Device AI with React Native: From AI Basics to Gemma 4 Inference Course Sub-Title: Learn AI fundamentals, understand models and inference, and run Gemma 4 E2B directly on a mobile device.</p>
+<p>This course teaches <strong>AI concepts only to the depth required to build and understand the React Native app</strong>. It should stay beginner-focused. Beginners do not need transformer mathematics first. They need a clear mental model, followed by a working implementation.</p>
+<p>A good course promises:</p>
+<blockquote class="blockquote">
+<p>Build a React Native app that runs Gemma 4 E2B directly on the device, understand how an AI model processes a prompt, and measure real inference performance.</p>
+</blockquote>
+<p>Gemma 4 E2B is suitable for this teaching approach because it is part of Google’s smaller, edge-oriented Gemma 4 lineup and supports text, image, and audio input with text output. Google DeepMind also positions Gemma 4 E2B and E4B as efficient open models for mobile and IoT devices, which makes E2B a strong fit for a beginner on-device React Native course.</p>
+<p>The implementation track for this course should use the custom <code>react-native-gemma</code> package from the RNMastery package workspace.</p>
+<p>That package should be presented as the primary React Native integration surface for the course.</p>
+<p>At the course level, students should understand <code>react-native-gemma</code> as the package that gives the app:</p>
+<ul>
+<li>model download and storage checks</li>
+<li>model file lifecycle management</li>
+<li>model availability/status checks</li>
+<li>on-device text generation through a simple React Native API</li>
+</ul>
+<p>The course does not need to teach the package internals in depth. It should teach how to use the package correctly inside a beginner-friendly app.</p>
+<section id="module-1-what-are-ai-machine-learning-and-generative-ai" class="level1">
+<h1>Module 1: What are AI, machine learning and generative AI?</h1>
+<section id="goal" class="level2">
+<h2 class="anchored" data-anchor-id="goal">1.1 Goal</h2>
+<p>Remove the confusion around commonly used AI terms.</p>
+</section>
+<section id="lessons" class="level2">
+<h2 class="anchored" data-anchor-id="lessons">1.2 Lessons</h2>
+<ol type="1">
+<li><p><strong>Artificial intelligence in simple language</strong></p>
+<ul>
+<li><p>AI as software that performs tasks requiring some form of intelligence</p></li>
+<li><p>Traditional rule-based software versus AI-based software</p></li>
+<li><p>Examples:</p>
+<ul>
+<li>calculator</li>
+<li>recommendation system</li>
+<li>image classifier</li>
+<li>chatbot</li>
+</ul></li>
+</ul></li>
+<li><p><strong>AI versus machine learning</strong></p>
+<ul>
+<li>AI is the larger field</li>
+<li>Machine learning is one way of building AI</li>
+<li>A machine-learning system learns patterns from examples</li>
+</ul></li>
+<li><p><strong>Traditional machine learning versus generative AI</strong></p>
+<ul>
+<li>Classification predicts a category</li>
+<li>Regression predicts a value</li>
+<li>Generative AI creates new output</li>
+<li>Text generation, image generation, speech and code</li>
+</ul></li>
+<li><p><strong>What is an AI model?</strong></p>
+<ul>
+<li>A model is not the complete application</li>
+<li>It is a learned mathematical system</li>
+<li>The React Native app provides the UI, storage and controls</li>
+<li>The model produces predictions</li>
+</ul></li>
+</ol>
+</section>
+<section id="beginner-analogy" class="level2">
+<h2 class="anchored" data-anchor-id="beginner-analogy">1.3 Beginner analogy</h2>
+<pre class="text"><code>Training = studying many examples
+
+Model = what was learned
+
+Prompt = the question
+
+Inference = using what was learned to answer</code></pre>
+</section>
+<section id="demo" class="level2">
+<h2 class="anchored" data-anchor-id="demo">1.4 Demo</h2>
+<p>Compare:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode ts code-with-copy"><code class="sourceCode typescript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">getResponse</span>(input<span class="op">:</span> <span class="dt">string</span>) {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (input <span class="op">===</span> <span class="st">'hello'</span>) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">'Hi'</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">'I do not understand'</span><span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>with a model that can respond to many differently worded requests.</p>
+<hr>
+</section>
+</section>
+<section id="module-2-what-is-a-language-model" class="level1">
+<h1>Module 2: What is a language model?</h1>
+<section id="goal-1" class="level3">
+<h3 class="anchored" data-anchor-id="goal-1">2.1 Goal</h3>
+<p>Explain what Gemma is before discussing integration.</p>
+</section>
+<section id="lessons-1" class="level3">
+<h3 class="anchored" data-anchor-id="lessons-1">2.2 Lessons</h3>
+<ol type="1">
+<li><p><strong>What is a language model?</strong></p>
+<ul>
+<li>Software trained to recognise patterns in language</li>
+<li>Predicts likely continuations</li>
+<li>Generates one piece of text at a time</li>
+</ul></li>
+<li><p><strong>What does LLM mean?</strong></p>
+<ul>
+<li>Large Language Model</li>
+<li>“Large” refers broadly to training data, model capacity and computation</li>
+<li>A smaller on-device model may still be called an LLM</li>
+</ul></li>
+<li><p><strong>What does multimodal mean?</strong></p>
+<ul>
+<li>A model can accept more than one type of input</li>
+<li>Text, image, audio or video</li>
+<li>Output may still be text</li>
+</ul></li>
+<li><p><strong>Gemini versus Gemma</strong></p>
+<ul>
+<li>Gemini is Google’s hosted proprietary model family</li>
+<li>Gemma is Google’s open-weight model family</li>
+<li>Open weight does not mean the model is tiny or unrestricted in every possible way</li>
+</ul></li>
+<li><p><strong>What is Gemma 4 E2B?</strong></p>
+<ul>
+<li>A smaller Gemma 4 variant intended for resource-constrained use</li>
+<li>Instruction-tuned variants are designed to follow user instructions</li>
+<li>Explain <code>E2B</code>, <code>IT</code>, and <code>Thinking</code> separately</li>
+</ul></li>
+</ol>
+<p>Google describes Gemma as a family of lightweight open models and Gemma 4 as supporting advanced reasoning and multimodal inputs. ([Google AI for Developers][2])</p>
+</section>
+<section id="practical-exercise" class="level3">
+<h3 class="anchored" data-anchor-id="practical-exercise">2.3 Practical exercise</h3>
+<p>Ask students to classify these as model, application, prompt or output:</p>
+<pre class="text"><code>Gemma 4 E2B
+“Summarise this paragraph”
+The React Native chat screen
+The generated summary</code></pre>
+<hr>
+</section>
+</section>
+<section id="module-3-the-essential-ai-vocabulary" class="level1">
+<h1>Module 3: The essential AI vocabulary</h1>
+<p>This should be one of the most important modules.</p>
+<section id="token" class="level2">
+<h2 class="anchored" data-anchor-id="token">3.1 Token</h2>
+<p>A token is a unit of text processed by the model.</p>
+<p>It is not always:</p>
+<ul>
+<li>one word</li>
+<li>one character</li>
+<li>one sentence</li>
+</ul>
+<p>For example:</p>
+<pre class="text"><code>React Native is powerful</code></pre>
+<p>may be split conceptually into pieces such as:</p>
+<pre class="text"><code>React | Native | is | power | ful</code></pre>
+<p>The exact split depends on the tokenizer.</p>
+<section id="explain-why-tokens-matter" class="level3">
+<h3 class="anchored" data-anchor-id="explain-why-tokens-matter">3.1.1 Explain why tokens matter</h3>
+<ul>
+<li>prompt length is measured in tokens</li>
+<li>generated output is measured in tokens</li>
+<li>memory and processing time depend partly on token count</li>
+<li>the model generates output token by token</li>
+</ul>
+</section>
+<section id="classroom-activity" class="level3">
+<h3 class="anchored" data-anchor-id="classroom-activity">3.1.2 Classroom activity</h3>
+<p>Show several sentences and ask students to guess which one probably uses more tokens.</p>
+<hr>
+</section>
+</section>
+<section id="tokenizer" class="level2">
+<h2 class="anchored" data-anchor-id="tokenizer">3.2 Tokenizer</h2>
+<p>The tokenizer converts text into numerical token IDs.</p>
+<pre class="text"><code>"Hello React Native"
+        ↓ tokenizer
+[1841, 9320, 14427]</code></pre>
+<p>The model does not directly read words as humans do. It operates on numerical representations.</p>
+<p>Also explain <strong>detokenization</strong>:</p>
+<pre class="text"><code>[1841, 9320, 14427]
+        ↓ detokenizer
+"Hello React Native"</code></pre>
+<hr>
+</section>
+<section id="parameter" class="level2">
+<h2 class="anchored" data-anchor-id="parameter">3.3 Parameter</h2>
+<p>A parameter is a learned numerical value inside the model.</p>
+<p>You can describe it as a tiny adjustable setting.</p>
+<pre class="text"><code>Training changes billions of small numerical settings.
+
+Those settings collectively store learned patterns.</code></pre>
+<p>Avoid saying that one parameter stores one fact. Knowledge is distributed across many parameters.</p>
+<hr>
+</section>
+<section id="weight" class="level2">
+<h2 class="anchored" data-anchor-id="weight">3.4 Weight</h2>
+<p>For a beginner course, explain that <strong>weight is a type of model parameter</strong>.</p>
+<p>In everyday AI discussion, people often use <em>weights</em> and <em>parameters</em> almost interchangeably.</p>
+<p>A useful distinction:</p>
+<pre class="text"><code>Parameter = any learned numerical setting
+
+Weight = a learned value used to influence a calculation</code></pre>
+<p>The downloadable model file contains these learned weights.</p>
+<hr>
+</section>
+<section id="model-size" class="level2">
+<h2 class="anchored" data-anchor-id="model-size">3.5 Model size</h2>
+<p>Explain three different meanings that beginners often mix up:</p>
+<pre class="text"><code>2B parameters
+Model file size on disk
+Memory required while running</code></pre>
+<p>These are related but not identical.</p>
+<p>A model can have approximately two billion parameters, but its file size depends on how each parameter is stored.</p>
+<hr>
+</section>
+<section id="precision" class="level2">
+<h2 class="anchored" data-anchor-id="precision">3.6 Precision</h2>
+<p>Explain:</p>
+<ul>
+<li>FP32</li>
+<li>FP16</li>
+<li>INT8</li>
+<li>INT4</li>
+</ul>
+<p>Use a simple analogy:</p>
+<pre class="text"><code>32-bit value = storing a number with more detail
+4-bit value  = storing a rougher, compressed version</code></pre>
+<p>Lower precision can reduce:</p>
+<ul>
+<li>model file size</li>
+<li>memory usage</li>
+<li>computational cost</li>
+</ul>
+<p>But it may affect accuracy or output quality.</p>
+<hr>
+</section>
+<section id="quantization" class="level2">
+<h2 class="anchored" data-anchor-id="quantization">3.7 Quantization</h2>
+<p>Quantization converts model weights into a lower-precision representation.</p>
+<pre class="text"><code>Original model weights
+        ↓ quantization
+Smaller and more device-friendly weights</code></pre>
+<p>Explain that quantization is not ZIP compression. The model still performs calculations using the transformed numerical representation.</p>
+<hr>
+</section>
+<section id="context-window" class="level2">
+<h2 class="anchored" data-anchor-id="context-window">3.8 Context window</h2>
+<p>The context window is the maximum amount of tokenised information the model can consider during a request.</p>
+<p>It may include:</p>
+<ul>
+<li>system instructions</li>
+<li>chat history</li>
+<li>current user prompt</li>
+<li>documents or retrieved text</li>
+<li>generated output, depending on the runtime</li>
+</ul>
+<p>Use the whiteboard analogy:</p>
+<blockquote class="blockquote">
+<p>The context window is the model’s working whiteboard. When it becomes full, old material must be removed, summarised or replaced.</p>
+</blockquote>
+<p>Gemma 4 supports context windows of up to 256K tokens at the model-family level, but an actual mobile deployment may use lower limits because of runtime and memory constraints. ([Google AI for Developers][1])</p>
+<hr>
+</section>
+<section id="prompt" class="level2">
+<h2 class="anchored" data-anchor-id="prompt">3.9 Prompt</h2>
+<p>A prompt is the input supplied to the model.</p>
+<p>Teach that a prompt can contain:</p>
+<ul>
+<li>instruction</li>
+<li>context</li>
+<li>user data</li>
+<li>examples</li>
+<li>expected output format</li>
+<li>constraints</li>
+</ul>
+<hr>
+</section>
+<section id="inference" class="level2">
+<h2 class="anchored" data-anchor-id="inference">3.10 Inference</h2>
+<p>Inference means running a trained model to obtain an output.</p>
+<pre class="text"><code>Prompt
+  ↓
+Tokenization
+  ↓
+Model computation
+  ↓
+Generated tokens
+  ↓
+Visible response</code></pre>
+<p>Important distinction:</p>
+<pre class="text"><code>Training changes the model.
+
+Inference uses the model.</code></pre>
+<p>The course app performs inference. It does not train Gemma.</p>
+<hr>
+</section>
+<section id="latency" class="level2">
+<h2 class="anchored" data-anchor-id="latency">3.11 Latency</h2>
+<p>Latency is how long the user waits.</p>
+<p>Teach two useful measurements:</p>
+<section id="time-to-first-token" class="level3">
+<h3 class="anchored" data-anchor-id="time-to-first-token">3.11.1 Time to first token</h3>
+<p>Time from pressing <strong>Send</strong> until the first generated token appears.</p>
+</section>
+<section id="total-generation-time" class="level3">
+<h3 class="anchored" data-anchor-id="total-generation-time">3.11.2 Total generation time</h3>
+<p>Time from pressing <strong>Send</strong> until the complete response is produced.</p>
+<hr>
+</section>
+</section>
+<section id="tokens-per-second" class="level2">
+<h2 class="anchored" data-anchor-id="tokens-per-second">3.12 Tokens per second</h2>
+<p>Tokens per second measures generation speed.</p>
+<pre class="text"><code>Generated tokens ÷ generation time</code></pre>
+<p>Example:</p>
+<pre class="text"><code>60 generated tokens in 12 seconds
+= 5 tokens per second</code></pre>
+<p>Explain that higher tokens per second generally feels faster, but response quality also matters.</p>
+<hr>
+</section>
+<section id="throughput" class="level2">
+<h2 class="anchored" data-anchor-id="throughput">3.13 Throughput</h2>
+<p>For a beginner mobile course, distinguish it briefly from latency:</p>
+<ul>
+<li><strong>Latency:</strong> how long one request takes</li>
+<li><strong>Throughput:</strong> how much work the system completes over time</li>
+</ul>
+<p>Throughput matters more in servers handling many users. On a phone, latency and battery impact are usually more noticeable.</p>
+<hr>
+</section>
+<section id="temperature" class="level2">
+<h2 class="anchored" data-anchor-id="temperature">3.14 Temperature</h2>
+<p>Temperature influences output randomness.</p>
+<ul>
+<li>Lower temperature: more predictable</li>
+<li>Higher temperature: more varied</li>
+<li>It does not make the model literally smarter</li>
+</ul>
+<hr>
+</section>
+<section id="hallucination" class="level2">
+<h2 class="anchored" data-anchor-id="hallucination">3.15 Hallucination</h2>
+<p>A hallucination is a confident-looking response that is unsupported, fabricated or incorrect.</p>
+<p>Explain:</p>
+<blockquote class="blockquote">
+<p>The model generates likely text. It does not automatically verify every statement against reality.</p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="module-4-how-text-generation-works" class="level1">
+<h1>Module 4: How text generation works</h1>
+<section id="goal-2" class="level3">
+<h3 class="anchored" data-anchor-id="goal-2">4.1 Goal</h3>
+<p>Give students a correct mental model without heavy mathematics.</p>
+</section>
+<section id="lessons-2" class="level3">
+<h3 class="anchored" data-anchor-id="lessons-2">4.2 Lessons</h3>
+<ol type="1">
+<li>User writes a prompt</li>
+<li>Tokenizer converts text to token IDs</li>
+<li>Token IDs are transformed into numerical representations</li>
+<li>Transformer layers process the sequence</li>
+<li>Model produces probabilities for the next token</li>
+<li>A decoding strategy selects a token</li>
+<li>The token is appended</li>
+<li>The process repeats</li>
+</ol>
+<pre class="text"><code>Prompt: "React Native is"
+
+Possible next-token probabilities:
+
+powerful   35%
+a          25%
+used       15%
+designed    8%
+other      17%</code></pre>
+<p>The selected token becomes part of the next input:</p>
+<pre class="text"><code>React Native is powerful</code></pre>
+<p>Then the model predicts again.</p>
+</section>
+<section id="explain-without-overclaiming" class="level3">
+<h3 class="anchored" data-anchor-id="explain-without-overclaiming">4.3 Explain without overclaiming</h3>
+<p>Do not teach:</p>
+<blockquote class="blockquote">
+<p>The model searches its database and retrieves the answer.</p>
+</blockquote>
+<p>Teach:</p>
+<blockquote class="blockquote">
+<p>The model performs numerical calculations using learned language patterns and predicts the next token repeatedly.</p>
+</blockquote>
+</section>
+<section id="optional-visual-lesson" class="level3">
+<h3 class="anchored" data-anchor-id="optional-visual-lesson">4.4 Optional visual lesson</h3>
+<p>A step-by-step animation showing tokens appearing one by one would work very well here.</p>
+<hr>
+</section>
+</section>
+<section id="module-5-training-fine-tuning-and-inference" class="level1">
+<h1>Module 5: Training, fine-tuning and inference</h1>
+<section id="goal-3" class="level3">
+<h3 class="anchored" data-anchor-id="goal-3">5.0.1 Goal</h3>
+<p>Prevent learners from confusing model integration with model creation.</p>
+</section>
+<section id="training" class="level2">
+<h2 class="anchored" data-anchor-id="training">5.1 Training</h2>
+<ul>
+<li>Starts with a model architecture</li>
+<li>Uses huge datasets</li>
+<li>Adjusts model parameters</li>
+<li>Requires substantial computation</li>
+<li>Produces learned weights</li>
+</ul>
+</section>
+<section id="fine-tuning" class="level2">
+<h2 class="anchored" data-anchor-id="fine-tuning">5.2 Fine-tuning</h2>
+<ul>
+<li>Starts with an already trained model</li>
+<li>Further adjusts it for a task or domain</li>
+<li>Can improve style or task performance</li>
+<li>Still requires a training pipeline</li>
+</ul>
+</section>
+<section id="inference-1" class="level2">
+<h2 class="anchored" data-anchor-id="inference-1">5.3 Inference</h2>
+<ul>
+<li>Loads existing weights</li>
+<li>Accepts an input</li>
+<li>Produces an output</li>
+<li>This is what the mobile app performs</li>
+</ul>
+<p>Google describes fine-tuning as modifying model behaviour for a specific task or domain by changing its weights. ([Google AI for Developers][3])</p>
+<section id="comparison" class="level3">
+<h3 class="anchored" data-anchor-id="comparison">5.3.1 Comparison</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Process</th>
+<th style="text-align: right;">Changes weights?</th>
+<th style="text-align: right;">Used in course app?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pre-training</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">No</td>
+</tr>
+<tr class="even">
+<td>Fine-tuning</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">No</td>
+</tr>
+<tr class="odd">
+<td>Inference</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+<tr class="even">
+<td>Prompt engineering</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">Yes</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+</section>
+<section id="module-6-cloud-ai-versus-on-device-ai" class="level1">
+<h1>Module 6: Cloud AI versus on-device AI</h1>
+<section id="goal-4" class="level3">
+<h3 class="anchored" data-anchor-id="goal-4">6.0.1 Goal</h3>
+<p>Explain why the model is being run inside a React Native app.</p>
+</section>
+<section id="cloud-inference" class="level2">
+<h2 class="anchored" data-anchor-id="cloud-inference">6.1 Cloud inference</h2>
+<pre class="text"><code>React Native app
+      ↓ internet
+Cloud API
+      ↓
+Large hosted model
+      ↓
+Response</code></pre>
+</section>
+<section id="on-device-inference" class="level2">
+<h2 class="anchored" data-anchor-id="on-device-inference">6.2 On-device inference</h2>
+<pre class="text"><code>React Native app
+      ↓
+Model stored on phone
+      ↓
+Local inference runtime
+      ↓
+Response</code></pre>
+</section>
+<section id="compare-them" class="level2">
+<h2 class="anchored" data-anchor-id="compare-them">6.3 Compare them</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 25%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concern</th>
+<th>Cloud model</th>
+<th>On-device model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Internet</td>
+<td>Usually required</td>
+<td>Can work offline</td>
+</tr>
+<tr class="even">
+<td>Data movement</td>
+<td>Sent to a server</td>
+<td>Can remain on device</td>
+</tr>
+<tr class="odd">
+<td>Model capability</td>
+<td>Often larger</td>
+<td>Usually smaller</td>
+</tr>
+<tr class="even">
+<td>API cost</td>
+<td>Often usage-based</td>
+<td>No per-request cloud fee</td>
+</tr>
+<tr class="odd">
+<td>Initial app/model size</td>
+<td>Smaller</td>
+<td>Larger</td>
+</tr>
+<tr class="even">
+<td>Device load</td>
+<td>Low</td>
+<td>CPU/GPU/NPU usage</td>
+</tr>
+<tr class="odd">
+<td>Battery impact</td>
+<td>Lower locally</td>
+<td>Can be significant</td>
+</tr>
+<tr class="even">
+<td>Updates</td>
+<td>Server controlled</td>
+<td>App/model update required</td>
+</tr>
+<tr class="odd">
+<td>Latency</td>
+<td>Includes network</td>
+<td>No network, but local compute</td>
+</tr>
+</tbody>
+</table>
+<p>Efficient on-device inference runtimes are designed to execute models on edge devices such as phones and embedded systems.</p>
+<section id="important-teaching-point" class="level3">
+<h3 class="anchored" data-anchor-id="important-teaching-point">6.3.1 Important teaching point</h3>
+<p>On-device does not automatically mean:</p>
+<ul>
+<li>instant</li>
+<li>perfectly private</li>
+<li>free of security risks</li>
+<li>suitable for every phone</li>
+</ul>
+<p>The app may still log prompts, synchronise data or use analytics unless deliberately designed not to.</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="module-7-understanding-the-mobile-ai-stack" class="level1">
+<h1>Module 7: Understanding the mobile AI stack</h1>
+<section id="goal-5" class="level3">
+<h3 class="anchored" data-anchor-id="goal-5">7.1 Goal</h3>
+<p>Show every layer between the React Native UI and the model.</p>
+<pre class="text"><code>React Native UI
+      ↓
+React hook or service
+      ↓
+react-native-gemma
+      ↓
+Native bridge / New Architecture integration
+      ↓
+Device CPU, GPU or accelerator
+      ↓
+Gemma 4 E2B model weights</code></pre>
+</section>
+<section id="explain-the-responsibilities" class="level3">
+<h3 class="anchored" data-anchor-id="explain-the-responsibilities">7.2 Explain the responsibilities</h3>
+<p><strong>React Native app</strong></p>
+<ul>
+<li>prompt input</li>
+<li>response display</li>
+<li>download UI</li>
+<li>progress UI</li>
+<li>cancellation</li>
+<li>settings</li>
+</ul>
+<p><strong>react-native-gemma</strong></p>
+<ul>
+<li>JavaScript-facing model APIs used by the app</li>
+<li>model resource handling</li>
+<li>inference lifecycle</li>
+<li>text generation entry point for the app</li>
+<li>the primary package students work with in the course</li>
+</ul>
+<p><strong>Native inference layer</strong></p>
+<ul>
+<li>loads and executes the model</li>
+<li>runs native operators</li>
+<li>uses supported device hardware</li>
+</ul>
+<p><strong>Gemma model</strong></p>
+<ul>
+<li>contains architecture and trained weights</li>
+<li>produces token probabilities</li>
+</ul>
+<p>The course should explain that <code>react-native-gemma</code> is the app-facing package students use throughout the implementation. In practice, students should use it to check storage, download the model, confirm the model file exists locally, and call the text-generation API. Internal runtime details should stay secondary unless they are needed for architecture understanding or debugging.</p>
+<hr>
+</section>
+</section>
+<section id="module-8-project-planning-and-device-requirements" class="level1">
+<h1>Module 8: Project planning and device requirements</h1>
+<section id="lessons-3" class="level3">
+<h3 class="anchored" data-anchor-id="lessons-3">8.1 Lessons</h3>
+<ol type="1">
+<li><p>Decide whether to use:</p>
+<ul>
+<li>Expo development build</li>
+<li>bare React Native</li>
+</ul></li>
+<li><p>Confirm:</p>
+<ul>
+<li>New Architecture support</li>
+<li>package version compatibility</li>
+<li>iOS deployment target</li>
+<li>Android SDK requirements</li>
+<li>physical device availability</li>
+<li>free device storage</li>
+</ul></li>
+<li><p>Explain why Expo Go is generally not sufficient for arbitrary native AI libraries such as <code>react-native-gemma</code>.</p></li>
+<li><p>Explain simulator versus physical device:</p>
+<ul>
+<li>simulator is useful for UI development</li>
+<li>physical device gives meaningful inference, thermal and memory results</li>
+</ul></li>
+</ol>
+<p>The course setup should validate that the custom <code>react-native-gemma</code> package works with the selected React Native project structure, React Native’s New Architecture, and the required model resource setup.</p>
+</section>
+<section id="deliverable" class="level3">
+<h3 class="anchored" data-anchor-id="deliverable">8.2 Deliverable</h3>
+<p>A device-readiness checklist.</p>
+<hr>
+</section>
+</section>
+<section id="module-9-create-the-react-native-project" class="level1">
+<h1>Module 9: Create the React Native project</h1>
+<section id="lessons-4" class="level3">
+<h3 class="anchored" data-anchor-id="lessons-4">9.1 Lessons</h3>
+<ol type="1">
+<li>Create the application</li>
+<li>Enable or confirm New Architecture</li>
+<li>Install the custom <code>react-native-gemma</code> package</li>
+<li>Install or configure any required model resource integration</li>
+<li>Initialise <code>react-native-gemma</code> and verify its native module is available</li>
+<li>Build iOS</li>
+<li>Build Android</li>
+<li>Verify the native setup before adding the model</li>
+</ol>
+<p>The current setup should document exactly how <code>react-native-gemma</code> is initialised, how it locates or downloads model resources, and how the app calls its text-generation API. Because library APIs can change, pin course versions and provide a tested starter repository.</p>
+</section>
+<section id="teaching-strategy" class="level3">
+<h3 class="anchored" data-anchor-id="teaching-strategy">9.2 Teaching strategy</h3>
+<p>Do not introduce the model in the same lesson as complex native setup. First prove that the app builds correctly.</p>
+<hr>
+</section>
+</section>
+<section id="module-10-model-acquisition-and-lifecycle" class="level1">
+<h1>Module 10: Model acquisition and lifecycle</h1>
+<section id="goal-6" class="level3">
+<h3 class="anchored" data-anchor-id="goal-6">10.1 Goal</h3>
+<p>Teach that model files are product resources, not ordinary JavaScript dependencies.</p>
+</section>
+<section id="lessons-5" class="level3">
+<h3 class="anchored" data-anchor-id="lessons-5">10.2 Lessons</h3>
+<ol type="1">
+<li>Where model weights come from</li>
+<li>Model licensing and acceptance</li>
+<li>Pre-trained versus instruction-tuned checkpoints</li>
+<li>Runtime-compatible model formats</li>
+<li>Downloading versus bundling</li>
+<li>File size and storage</li>
+<li>Download progress</li>
+<li>Integrity verification</li>
+<li>Versioning</li>
+<li>Removing and re-downloading a model</li>
+</ol>
+</section>
+<section id="suggested-app-states" class="level3">
+<h3 class="anchored" data-anchor-id="suggested-app-states">10.3 Suggested app states</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode ts code-with-copy"><code class="sourceCode typescript"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> ModelStatus <span class="op">=</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> <span class="st">'not-downloaded'</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> <span class="st">'downloading'</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> <span class="st">'downloaded'</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> <span class="st">'loading'</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> <span class="st">'ready'</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> <span class="st">'generating'</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="op">|</span> <span class="st">'error'</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="ux-lessons" class="level3">
+<h3 class="anchored" data-anchor-id="ux-lessons">10.4 UX lessons</h3>
+<p>The user should always know:</p>
+<ul>
+<li>whether the model exists locally</li>
+<li>how large the download is</li>
+<li>whether loading is in progress</li>
+<li>whether inference is available</li>
+<li>why an error occurred</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="module-11-load-gemma-4-e2b" class="level1">
+<h1>Module 11: Load Gemma 4 E2B</h1>
+<section id="lessons-6" class="level3">
+<h3 class="anchored" data-anchor-id="lessons-6">11.1 Lessons</h3>
+<ol type="1">
+<li>Select the compatible Gemma resource</li>
+<li>Start the model load</li>
+<li>Display load progress</li>
+<li>Handle loading errors</li>
+<li>Keep the model instance alive appropriately</li>
+<li>Avoid loading the model repeatedly</li>
+<li>Release resources when appropriate</li>
+</ol>
+</section>
+<section id="explain-two-different-operations" class="level3">
+<h3 class="anchored" data-anchor-id="explain-two-different-operations">11.2 Explain two different operations</h3>
+<pre class="text"><code>Download model</code></pre>
+<p>means copying model files to the device.</p>
+<pre class="text"><code>Load model</code></pre>
+<p>means preparing model data in memory so it can execute.</p>
+<p>This distinction is essential for beginners.</p>
+</section>
+<section id="practical-exercise-1" class="level3">
+<h3 class="anchored" data-anchor-id="practical-exercise-1">11.3 Practical exercise</h3>
+<p>Log:</p>
+<pre class="text"><code>Download started
+Download completed
+Model loading started
+Model ready</code></pre>
+<p>Then inspect the difference in timings.</p>
+<hr>
+</section>
+</section>
+<section id="module-12-build-the-first-inference-screen" class="level1">
+<h1>Module 12: Build the first inference screen</h1>
+<section id="minimum-interface" class="level3">
+<h3 class="anchored" data-anchor-id="minimum-interface">12.1 Minimum interface</h3>
+<ul>
+<li>prompt text input</li>
+<li>Generate button</li>
+<li>response area</li>
+<li>loading indicator</li>
+<li>Clear button</li>
+<li>error message</li>
+</ul>
+</section>
+<section id="flow" class="level3">
+<h3 class="anchored" data-anchor-id="flow">12.2 Flow</h3>
+<pre class="text"><code>User enters prompt
+      ↓
+Validate input
+      ↓
+Check model readiness
+      ↓
+Start inference
+      ↓
+Receive generated output
+      ↓
+Render response</code></pre>
+</section>
+<section id="suggested-first-prompts" class="level3">
+<h3 class="anchored" data-anchor-id="suggested-first-prompts">12.3 Suggested first prompts</h3>
+<pre class="text"><code>Explain React Native in one sentence.
+
+Create three names for a fitness app.
+
+Convert this sentence into a professional tone.
+
+Write a JavaScript function that adds two numbers.</code></pre>
+</section>
+<section id="avoid-initially" class="level3">
+<h3 class="anchored" data-anchor-id="avoid-initially">12.4 Avoid initially</h3>
+<ul>
+<li>chat history</li>
+<li>image input</li>
+<li>audio input</li>
+<li>tools</li>
+<li>RAG</li>
+<li>agents</li>
+</ul>
+<p>The first success should be one prompt producing one answer.</p>
+<p>At this stage, students should call the text-generation API exposed by <code>react-native-gemma</code> rather than building custom native inference plumbing themselves.</p>
+<hr>
+</section>
+</section>
+<section id="module-13-streaming-token-output" class="level1">
+<h1>Module 13: Streaming token output</h1>
+<section id="goal-7" class="level3">
+<h3 class="anchored" data-anchor-id="goal-7">13.1 Goal</h3>
+<p>Show inference happening visibly.</p>
+</section>
+<section id="lessons-7" class="level3">
+<h3 class="anchored" data-anchor-id="lessons-7">13.2 Lessons</h3>
+<ol type="1">
+<li>Non-streamed response</li>
+<li>Streamed response</li>
+<li>Updating the UI incrementally</li>
+<li>Avoiding excessive React renders</li>
+<li>Auto-scrolling</li>
+<li>Cancellation</li>
+<li>Handling partial output</li>
+</ol>
+</section>
+<section id="mental-model" class="level3">
+<h3 class="anchored" data-anchor-id="mental-model">13.3 Mental model</h3>
+<pre class="text"><code>The model does not usually create the entire paragraph at once.
+
+It generates tokens progressively.</code></pre>
+</section>
+<section id="important-react-native-topic" class="level3">
+<h3 class="anchored" data-anchor-id="important-react-native-topic">13.4 Important React Native topic</h3>
+<p>Do not call <code>setState</code> inefficiently for every tiny update without considering render cost. Buffering a few tokens or using a controlled update interval may create smoother UI.</p>
+<hr>
+</section>
+</section>
+<section id="module-14-measure-inference-performance" class="level1">
+<h1>Module 14: Measure inference performance</h1>
+<p>This should be a highly practical module.</p>
+<section id="metrics" class="level3">
+<h3 class="anchored" data-anchor-id="metrics">14.1 Metrics</h3>
+<ol type="1">
+<li>Model download size</li>
+<li>Model load time</li>
+<li>Prompt token count</li>
+<li>Generated token count</li>
+<li>Time to first token</li>
+<li>Total generation time</li>
+<li>Tokens per second</li>
+<li>Peak memory, where available</li>
+<li>Battery consumption</li>
+<li>Device temperature or throttling observations</li>
+</ol>
+</section>
+<section id="example-result-card" class="level3">
+<h3 class="anchored" data-anchor-id="example-result-card">14.2 Example result card</h3>
+<pre class="text"><code>Model: Gemma 4 E2B
+Device: iPhone / Android model
+Prompt tokens: 42
+Output tokens: 96
+Time to first token: 1.8 s
+Generation speed: 7.4 tokens/s
+Total time: 14.7 s</code></pre>
+</section>
+<section id="teach-warm-and-cold-runs" class="level3">
+<h3 class="anchored" data-anchor-id="teach-warm-and-cold-runs">14.3 Teach warm and cold runs</h3>
+<p><strong>Cold run</strong></p>
+<ul>
+<li>model not yet loaded</li>
+<li>includes loading or initialisation overhead</li>
+</ul>
+<p><strong>Warm run</strong></p>
+<ul>
+<li>model already in memory</li>
+<li>better reflects repeated inference</li>
+</ul>
+</section>
+<section id="experiment" class="level3">
+<h3 class="anchored" data-anchor-id="experiment">14.4 Experiment</h3>
+<p>Run the same prompt:</p>
+<ul>
+<li>immediately after launch</li>
+<li>after model warm-up</li>
+<li>with short output</li>
+<li>with long output</li>
+<li>with short context</li>
+<li>with long context</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="module-15-generation-controls" class="level1">
+<h1>Module 15: Generation controls</h1>
+<section id="lessons-8" class="level3">
+<h3 class="anchored" data-anchor-id="lessons-8">15.1 Lessons</h3>
+<ol type="1">
+<li>Maximum output tokens</li>
+<li>Temperature</li>
+<li>Top-k</li>
+<li>Top-p</li>
+<li>Repetition penalty</li>
+<li>Stop sequences</li>
+<li>Seed, if supported</li>
+<li>Thinking budget or reasoning controls, if supported by the selected runtime build</li>
+</ol>
+</section>
+<section id="beginner-friendly-demonstrations" class="level3">
+<h3 class="anchored" data-anchor-id="beginner-friendly-demonstrations">15.2 Beginner-friendly demonstrations</h3>
+<p>Use the same prompt with:</p>
+<pre class="text"><code>Temperature: 0.1
+Temperature: 0.7
+Temperature: 1.2</code></pre>
+<p>Then compare:</p>
+<ul>
+<li>consistency</li>
+<li>creativity</li>
+<li>factual reliability</li>
+<li>repetition</li>
+</ul>
+<p>Do not teach that one configuration is universally best.</p>
+<hr>
+</section>
+</section>
+<section id="module-16-prompt-engineering-for-small-on-device-models" class="level1">
+<h1>Module 16: Prompt engineering for small on-device models</h1>
+<section id="goal-8" class="level3">
+<h3 class="anchored" data-anchor-id="goal-8">16.1 Goal</h3>
+<p>Set realistic expectations for E2B.</p>
+</section>
+<section id="lessons-9" class="level3">
+<h3 class="anchored" data-anchor-id="lessons-9">16.2 Lessons</h3>
+<ol type="1">
+<li>Give a clear role</li>
+<li>State the task</li>
+<li>Provide necessary context</li>
+<li>Add constraints</li>
+<li>Specify output format</li>
+<li>Give one or two examples</li>
+<li>Keep irrelevant context out</li>
+<li>Break complex work into smaller steps</li>
+</ol>
+</section>
+<section id="weak-prompt" class="level3">
+<h3 class="anchored" data-anchor-id="weak-prompt">16.3 Weak prompt</h3>
+<pre class="text"><code>Tell me about React Native.</code></pre>
+</section>
+<section id="better-prompt" class="level3">
+<h3 class="anchored" data-anchor-id="better-prompt">16.4 Better prompt</h3>
+<pre class="text"><code>You are teaching a beginner mobile developer.
+
+Explain React Native in fewer than 120 words.
+
+Include:
+- what it is
+- how it differs from React for the web
+- one practical use case
+
+Use simple language and no code.</code></pre>
+</section>
+<section id="small-model-lesson" class="level3">
+<h3 class="anchored" data-anchor-id="small-model-lesson">16.5 Small-model lesson</h3>
+<p>A smaller model often benefits more from:</p>
+<ul>
+<li>explicit instructions</li>
+<li>bounded tasks</li>
+<li>structured output</li>
+<li>shorter context</li>
+<li>examples</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="module-17-build-a-proper-chat-experience" class="level1">
+<h1>Module 17: Build a proper chat experience</h1>
+<section id="lessons-10" class="level3">
+<h3 class="anchored" data-anchor-id="lessons-10">17.1 Lessons</h3>
+<ol type="1">
+<li>Message data structure</li>
+<li>System prompt</li>
+<li>User and assistant roles</li>
+<li>Conversation history</li>
+<li>Prompt templates</li>
+<li>Context-window management</li>
+<li>Clearing a conversation</li>
+<li>Saving chat locally</li>
+<li>Preventing duplicate requests</li>
+<li>Cancelling generation</li>
+</ol>
+</section>
+<section id="suggested-data-model" class="level3">
+<h3 class="anchored" data-anchor-id="suggested-data-model">17.2 Suggested data model</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode ts code-with-copy"><code class="sourceCode typescript"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> ChatMessage <span class="op">=</span> {</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  id<span class="op">:</span> <span class="dt">string</span><span class="op">;</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  role<span class="op">:</span> <span class="st">'system'</span> <span class="op">|</span> <span class="st">'user'</span> <span class="op">|</span> <span class="st">'assistant'</span><span class="op">;</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  content<span class="op">:</span> <span class="dt">string</span><span class="op">;</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  createdAt<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="context-lesson" class="level3">
+<h3 class="anchored" data-anchor-id="context-lesson">17.3 Context lesson</h3>
+<p>Do not continuously append unlimited chat history.</p>
+<p>Teach strategies:</p>
+<ul>
+<li>keep the latest messages</li>
+<li>trim older messages</li>
+<li>summarise older context</li>
+<li>start a new session</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="module-18-errors-and-debugging" class="level1">
+<h1>Module 18: Errors and debugging</h1>
+<section id="common-errors" class="level3">
+<h3 class="anchored" data-anchor-id="common-errors">18.1 Common errors</h3>
+<ul>
+<li>model file not found</li>
+<li>download interrupted</li>
+<li>insufficient storage</li>
+<li>insufficient memory</li>
+<li>incompatible model format</li>
+<li>model not ready</li>
+<li>native build failure</li>
+<li>unsupported device</li>
+<li>generation cancelled</li>
+<li>app killed while loading</li>
+<li>corrupted model resource</li>
+</ul>
+</section>
+<section id="debugging-layers" class="level3">
+<h3 class="anchored" data-anchor-id="debugging-layers">18.2 Debugging layers</h3>
+<pre class="text"><code>UI problem?
+React state problem?
+Library API problem?
+Native integration problem?
+Model resource problem?
+Device resource limitation?</code></pre>
+</section>
+<section id="add-a-diagnostics-screen" class="level3">
+<h3 class="anchored" data-anchor-id="add-a-diagnostics-screen">18.3 Add a diagnostics screen</h3>
+<p>Show:</p>
+<ul>
+<li>app version</li>
+<li>React Native version</li>
+<li>library version</li>
+<li>platform</li>
+<li>device</li>
+<li>model version</li>
+<li>model status</li>
+<li>available storage, where accessible</li>
+<li>last error</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="module-19-performance-and-mobile-constraints" class="level1">
+<h1>Module 19: Performance and mobile constraints</h1>
+<section id="lessons-11" class="level3">
+<h3 class="anchored" data-anchor-id="lessons-11">19.1 Lessons</h3>
+<ol type="1">
+<li>Why inference consumes memory</li>
+<li>Why phones heat up</li>
+<li>Thermal throttling</li>
+<li>Battery impact</li>
+<li>Backgrounding behaviour</li>
+<li>App lifecycle</li>
+<li>Memory pressure</li>
+<li>Long prompt costs</li>
+<li>Long output costs</li>
+<li>Device-to-device variation</li>
+</ol>
+</section>
+<section id="explain-kv-cache-simply" class="level3">
+<h3 class="anchored" data-anchor-id="explain-kv-cache-simply">19.2 Explain KV cache simply</h3>
+<p>During generation, the model stores useful information from earlier tokens so it does not recompute everything from zero.</p>
+<pre class="text"><code>More context
+   ↓
+Larger working memory
+   ↓
+More memory pressure</code></pre>
+<p>You can introduce the name <strong>KV cache</strong> without teaching matrix mathematics.</p>
+</section>
+<section id="optimisation-decisions" class="level3">
+<h3 class="anchored" data-anchor-id="optimisation-decisions">19.3 Optimisation decisions</h3>
+<ul>
+<li>reduce maximum output</li>
+<li>reduce retained context</li>
+<li>use an appropriate quantisation</li>
+<li>avoid simultaneous inference</li>
+<li>load only when needed</li>
+<li>unload during prolonged inactivity, depending on UX</li>
+<li>test on lower-end hardware</li>
+</ul>
+<p>On-device inference must account for power limits and thermal throttling, not only raw model speed.</p>
+<hr>
+</section>
+</section>
+<section id="module-20-privacy-security-and-responsible-ai" class="level1">
+<h1>Module 20: Privacy, security and responsible AI</h1>
+<section id="lessons-12" class="level3">
+<h3 class="anchored" data-anchor-id="lessons-12">20.1 Lessons</h3>
+<ol type="1">
+<li>On-device privacy benefits</li>
+<li>Sensitive prompt handling</li>
+<li>Local logs</li>
+<li>Analytics leakage</li>
+<li>Screenshots and clipboard</li>
+<li>Model-file integrity</li>
+<li>Secure download URLs</li>
+<li>User consent</li>
+<li>Harmful or unsafe outputs</li>
+<li>Hallucinations</li>
+<li>Human review</li>
+<li>Clear limitations</li>
+</ol>
+</section>
+<section id="important-principle" class="level3">
+<h3 class="anchored" data-anchor-id="important-principle">20.2 Important principle</h3>
+<pre class="text"><code>On-device inference reduces data transfer.
+
+It does not automatically make the entire application private.</code></pre>
+</section>
+<section id="student-exercise" class="level3">
+<h3 class="anchored" data-anchor-id="student-exercise">20.3 Student exercise</h3>
+<p>Audit the application for every place where prompt or response data could leave the device.</p>
+<hr>
+</section>
+</section>
+<section id="module-21-add-a-practical-use-case" class="level1">
+<h1>Module 21: Add a practical use case</h1>
+<p>Instead of ending with a generic chatbot, build one focused feature.</p>
+<p>For beginners, I recommend an <strong>Offline React Native Learning Assistant</strong>.</p>
+<section id="features" class="level3">
+<h3 class="anchored" data-anchor-id="features">21.1 Features</h3>
+<ul>
+<li>explain a React Native term</li>
+<li>simplify an error message</li>
+<li>generate a small code example</li>
+<li>convert an explanation into beginner language</li>
+<li>create interview questions</li>
+<li>work without internet</li>
+</ul>
+</section>
+<section id="guardrails" class="level3">
+<h3 class="anchored" data-anchor-id="guardrails">21.2 Guardrails</h3>
+<ul>
+<li>state that generated code needs review</li>
+<li>limit response length</li>
+<li>ask for a focused task</li>
+<li>avoid presenting generated answers as guaranteed facts</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="module-22-final-project" class="level1">
+<h1>Module 22: Final project</h1>
+<section id="project-offline-ai-assistant-with-gemma-4-e2b" class="level2">
+<h2 class="anchored" data-anchor-id="project-offline-ai-assistant-with-gemma-4-e2b">22.1 Project: Offline AI Assistant with Gemma 4 E2B</h2>
+<section id="required-features" class="level3">
+<h3 class="anchored" data-anchor-id="required-features">22.1.1 Required features</h3>
+<ul>
+<li>model download screen</li>
+<li>progress and model status</li>
+<li>model loading</li>
+<li>prompt input</li>
+<li>streamed response</li>
+<li>stop generation</li>
+<li>generation settings</li>
+<li>chat history</li>
+<li>clear conversation</li>
+<li>performance metrics</li>
+<li>offline indicator</li>
+<li>error handling</li>
+<li>privacy notice</li>
+</ul>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../book/title-page.html" class="pagination-link" aria-label="Title Page">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Title Page</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
