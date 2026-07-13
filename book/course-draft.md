@@ -30,15 +30,13 @@ At the course level, students should understand `react-native-gemma` as the pack
 
 The course does not need to teach the package internals in depth. It should teach how to use the package correctly inside a beginner-friendly app.
 
-# Curriculum
+# Module 1: What are AI, machine learning and generative AI?
 
-## Module 1: What are AI, machine learning and generative AI?
-
-### Goal
+## 1.1 Goal
 
 Remove the confusion around commonly used AI terms.
 
-### Lessons
+## 1.2 Lessons
 
 1. **Artificial intelligence in simple language**
 
@@ -71,7 +69,7 @@ Remove the confusion around commonly used AI terms.
    * The React Native app provides the UI, storage and controls
    * The model produces predictions
 
-### Beginner analogy
+## 1.3 Beginner analogy
 
 ```text
 Training = studying many examples
@@ -83,7 +81,7 @@ Prompt = the question
 Inference = using what was learned to answer
 ```
 
-### Demo
+## 1.4 Demo
 
 Compare:
 
@@ -103,11 +101,11 @@ with a model that can respond to many differently worded requests.
 
 # Module 2: What is a language model?
 
-### Goal
+### 2.1 Goal
 
 Explain what Gemma is before discussing integration.
 
-### Lessons
+### 2.2 Lessons
 
 1. **What is a language model?**
 
@@ -141,7 +139,7 @@ Explain what Gemma is before discussing integration.
 
 Google describes Gemma as a family of lightweight open models and Gemma 4 as supporting advanced reasoning and multimodal inputs. ([Google AI for Developers][2])
 
-### Practical exercise
+### 2.3 Practical exercise
 
 Ask students to classify these as model, application, prompt or output:
 
@@ -182,14 +180,14 @@ React | Native | is | power | ful
 
 The exact split depends on the tokenizer.
 
-### Explain why tokens matter
+### 3.1.1 Explain why tokens matter
 
 * prompt length is measured in tokens
 * generated output is measured in tokens
 * memory and processing time depend partly on token count
 * the model generates output token by token
 
-### Classroom activity
+### 3.1.2 Classroom activity
 
 Show several sentences and ask students to guess which one probably uses more tokens.
 
@@ -376,11 +374,11 @@ Latency is how long the user waits.
 
 Teach two useful measurements:
 
-### Time to first token
+### 3.11.1 Time to first token
 
 Time from pressing **Send** until the first generated token appears.
 
-### Total generation time
+### 3.11.2 Total generation time
 
 Time from pressing **Send** until the complete response is produced.
 
@@ -438,11 +436,11 @@ Explain:
 
 # Module 4: How text generation works
 
-### Goal
+### 4.1 Goal
 
 Give students a correct mental model without heavy mathematics.
 
-### Lessons
+### 4.2 Lessons
 
 1. User writes a prompt
 2. Tokenizer converts text to token IDs
@@ -473,7 +471,7 @@ React Native is powerful
 
 Then the model predicts again.
 
-### Explain without overclaiming
+### 4.3 Explain without overclaiming
 
 Do not teach:
 
@@ -483,7 +481,7 @@ Teach:
 
 > The model performs numerical calculations using learned language patterns and predicts the next token repeatedly.
 
-### Optional visual lesson
+### 4.4 Optional visual lesson
 
 A step-by-step animation showing tokens appearing one by one would work very well here.
 
@@ -491,11 +489,11 @@ A step-by-step animation showing tokens appearing one by one would work very wel
 
 # Module 5: Training, fine-tuning and inference
 
-### Goal
+### 5.0.1 Goal
 
 Prevent learners from confusing model integration with model creation.
 
-## Training
+## 5.1 Training
 
 * Starts with a model architecture
 * Uses huge datasets
@@ -503,14 +501,14 @@ Prevent learners from confusing model integration with model creation.
 * Requires substantial computation
 * Produces learned weights
 
-## Fine-tuning
+## 5.2 Fine-tuning
 
 * Starts with an already trained model
 * Further adjusts it for a task or domain
 * Can improve style or task performance
 * Still requires a training pipeline
 
-## Inference
+## 5.3 Inference
 
 * Loads existing weights
 * Accepts an input
@@ -519,7 +517,7 @@ Prevent learners from confusing model integration with model creation.
 
 Google describes fine-tuning as modifying model behaviour for a specific task or domain by changing its weights. ([Google AI for Developers][3])
 
-### Comparison
+### 5.3.1 Comparison
 
 | Process            | Changes weights? | Used in course app? |
 | ------------------ | ---------------: | ------------------: |
@@ -532,11 +530,11 @@ Google describes fine-tuning as modifying model behaviour for a specific task or
 
 # Module 6: Cloud AI versus on-device AI
 
-### Goal
+### 6.0.1 Goal
 
 Explain why the model is being run inside a React Native app.
 
-## Cloud inference
+## 6.1 Cloud inference
 
 ```text
 React Native app
@@ -548,7 +546,7 @@ Large hosted model
 Response
 ```
 
-## On-device inference
+## 6.2 On-device inference
 
 ```text
 React Native app
@@ -560,7 +558,7 @@ Local inference runtime
 Response
 ```
 
-## Compare them
+## 6.3 Compare them
 
 | Concern                | Cloud model       | On-device model               |
 | ---------------------- | ----------------- | ----------------------------- |
@@ -576,7 +574,7 @@ Response
 
 Efficient on-device inference runtimes are designed to execute models on edge devices such as phones and embedded systems.
 
-### Important teaching point
+### 6.3.1 Important teaching point
 
 On-device does not automatically mean:
 
@@ -591,7 +589,7 @@ The app may still log prompts, synchronise data or use analytics unless delibera
 
 # Module 7: Understanding the mobile AI stack
 
-### Goal
+### 7.1 Goal
 
 Show every layer between the React Native UI and the model.
 
@@ -609,7 +607,7 @@ Device CPU, GPU or accelerator
 Gemma 4 E2B model weights
 ```
 
-### Explain the responsibilities
+### 7.2 Explain the responsibilities
 
 **React Native app**
 
@@ -645,7 +643,7 @@ The course should explain that `react-native-gemma` is the app-facing package st
 
 # Module 8: Project planning and device requirements
 
-### Lessons
+### 8.1 Lessons
 
 1. Decide whether to use:
 
@@ -670,7 +668,7 @@ The course should explain that `react-native-gemma` is the app-facing package st
 
 The course setup should validate that the custom `react-native-gemma` package works with the selected React Native project structure, React Native’s New Architecture, and the required model resource setup.
 
-### Deliverable
+### 8.2 Deliverable
 
 A device-readiness checklist.
 
@@ -678,7 +676,7 @@ A device-readiness checklist.
 
 # Module 9: Create the React Native project
 
-### Lessons
+### 9.1 Lessons
 
 1. Create the application
 2. Enable or confirm New Architecture
@@ -691,7 +689,7 @@ A device-readiness checklist.
 
 The current setup should document exactly how `react-native-gemma` is initialised, how it locates or downloads model resources, and how the app calls its text-generation API. Because library APIs can change, pin course versions and provide a tested starter repository.
 
-### Teaching strategy
+### 9.2 Teaching strategy
 
 Do not introduce the model in the same lesson as complex native setup. First prove that the app builds correctly.
 
@@ -699,11 +697,11 @@ Do not introduce the model in the same lesson as complex native setup. First pro
 
 # Module 10: Model acquisition and lifecycle
 
-### Goal
+### 10.1 Goal
 
 Teach that model files are product resources, not ordinary JavaScript dependencies.
 
-### Lessons
+### 10.2 Lessons
 
 1. Where model weights come from
 2. Model licensing and acceptance
@@ -716,7 +714,7 @@ Teach that model files are product resources, not ordinary JavaScript dependenci
 9. Versioning
 10. Removing and re-downloading a model
 
-### Suggested app states
+### 10.3 Suggested app states
 
 ```ts
 type ModelStatus =
@@ -729,7 +727,7 @@ type ModelStatus =
   | 'error';
 ```
 
-### UX lessons
+### 10.4 UX lessons
 
 The user should always know:
 
@@ -743,7 +741,7 @@ The user should always know:
 
 # Module 11: Load Gemma 4 E2B
 
-### Lessons
+### 11.1 Lessons
 
 1. Select the compatible Gemma resource
 2. Start the model load
@@ -753,7 +751,7 @@ The user should always know:
 6. Avoid loading the model repeatedly
 7. Release resources when appropriate
 
-### Explain two different operations
+### 11.2 Explain two different operations
 
 ```text
 Download model
@@ -769,7 +767,7 @@ means preparing model data in memory so it can execute.
 
 This distinction is essential for beginners.
 
-### Practical exercise
+### 11.3 Practical exercise
 
 Log:
 
@@ -786,7 +784,7 @@ Then inspect the difference in timings.
 
 # Module 12: Build the first inference screen
 
-### Minimum interface
+### 12.1 Minimum interface
 
 * prompt text input
 * Generate button
@@ -795,7 +793,7 @@ Then inspect the difference in timings.
 * Clear button
 * error message
 
-### Flow
+### 12.2 Flow
 
 ```text
 User enters prompt
@@ -811,7 +809,7 @@ Receive generated output
 Render response
 ```
 
-### Suggested first prompts
+### 12.3 Suggested first prompts
 
 ```text
 Explain React Native in one sentence.
@@ -823,7 +821,7 @@ Convert this sentence into a professional tone.
 Write a JavaScript function that adds two numbers.
 ```
 
-### Avoid initially
+### 12.4 Avoid initially
 
 * chat history
 * image input
@@ -840,11 +838,11 @@ At this stage, students should call the text-generation API exposed by `react-na
 
 # Module 13: Streaming token output
 
-### Goal
+### 13.1 Goal
 
 Show inference happening visibly.
 
-### Lessons
+### 13.2 Lessons
 
 1. Non-streamed response
 2. Streamed response
@@ -854,7 +852,7 @@ Show inference happening visibly.
 6. Cancellation
 7. Handling partial output
 
-### Mental model
+### 13.3 Mental model
 
 ```text
 The model does not usually create the entire paragraph at once.
@@ -862,7 +860,7 @@ The model does not usually create the entire paragraph at once.
 It generates tokens progressively.
 ```
 
-### Important React Native topic
+### 13.4 Important React Native topic
 
 Do not call `setState` inefficiently for every tiny update without considering render cost. Buffering a few tokens or using a controlled update interval may create smoother UI.
 
@@ -872,7 +870,7 @@ Do not call `setState` inefficiently for every tiny update without considering r
 
 This should be a highly practical module.
 
-### Metrics
+### 14.1 Metrics
 
 1. Model download size
 2. Model load time
@@ -885,7 +883,7 @@ This should be a highly practical module.
 9. Battery consumption
 10. Device temperature or throttling observations
 
-### Example result card
+### 14.2 Example result card
 
 ```text
 Model: Gemma 4 E2B
@@ -897,7 +895,7 @@ Generation speed: 7.4 tokens/s
 Total time: 14.7 s
 ```
 
-### Teach warm and cold runs
+### 14.3 Teach warm and cold runs
 
 **Cold run**
 
@@ -909,7 +907,7 @@ Total time: 14.7 s
 * model already in memory
 * better reflects repeated inference
 
-### Experiment
+### 14.4 Experiment
 
 Run the same prompt:
 
@@ -924,7 +922,7 @@ Run the same prompt:
 
 # Module 15: Generation controls
 
-### Lessons
+### 15.1 Lessons
 
 1. Maximum output tokens
 2. Temperature
@@ -935,7 +933,7 @@ Run the same prompt:
 7. Seed, if supported
 8. Thinking budget or reasoning controls, if supported by the selected runtime build
 
-### Beginner-friendly demonstrations
+### 15.2 Beginner-friendly demonstrations
 
 Use the same prompt with:
 
@@ -958,11 +956,11 @@ Do not teach that one configuration is universally best.
 
 # Module 16: Prompt engineering for small on-device models
 
-### Goal
+### 16.1 Goal
 
 Set realistic expectations for E2B.
 
-### Lessons
+### 16.2 Lessons
 
 1. Give a clear role
 2. State the task
@@ -973,13 +971,13 @@ Set realistic expectations for E2B.
 7. Keep irrelevant context out
 8. Break complex work into smaller steps
 
-### Weak prompt
+### 16.3 Weak prompt
 
 ```text
 Tell me about React Native.
 ```
 
-### Better prompt
+### 16.4 Better prompt
 
 ```text
 You are teaching a beginner mobile developer.
@@ -994,7 +992,7 @@ Include:
 Use simple language and no code.
 ```
 
-### Small-model lesson
+### 16.5 Small-model lesson
 
 A smaller model often benefits more from:
 
@@ -1008,7 +1006,7 @@ A smaller model often benefits more from:
 
 # Module 17: Build a proper chat experience
 
-### Lessons
+### 17.1 Lessons
 
 1. Message data structure
 2. System prompt
@@ -1021,7 +1019,7 @@ A smaller model often benefits more from:
 9. Preventing duplicate requests
 10. Cancelling generation
 
-### Suggested data model
+### 17.2 Suggested data model
 
 ```ts
 type ChatMessage = {
@@ -1032,7 +1030,7 @@ type ChatMessage = {
 };
 ```
 
-### Context lesson
+### 17.3 Context lesson
 
 Do not continuously append unlimited chat history.
 
@@ -1047,7 +1045,7 @@ Teach strategies:
 
 # Module 18: Errors and debugging
 
-### Common errors
+### 18.1 Common errors
 
 * model file not found
 * download interrupted
@@ -1061,7 +1059,7 @@ Teach strategies:
 * app killed while loading
 * corrupted model resource
 
-### Debugging layers
+### 18.2 Debugging layers
 
 ```text
 UI problem?
@@ -1072,7 +1070,7 @@ Model resource problem?
 Device resource limitation?
 ```
 
-### Add a diagnostics screen
+### 18.3 Add a diagnostics screen
 
 Show:
 
@@ -1090,7 +1088,7 @@ Show:
 
 # Module 19: Performance and mobile constraints
 
-### Lessons
+### 19.1 Lessons
 
 1. Why inference consumes memory
 2. Why phones heat up
@@ -1103,7 +1101,7 @@ Show:
 9. Long output costs
 10. Device-to-device variation
 
-### Explain KV cache simply
+### 19.2 Explain KV cache simply
 
 During generation, the model stores useful information from earlier tokens so it does not recompute everything from zero.
 
@@ -1117,7 +1115,7 @@ More memory pressure
 
 You can introduce the name **KV cache** without teaching matrix mathematics.
 
-### Optimisation decisions
+### 19.3 Optimisation decisions
 
 * reduce maximum output
 * reduce retained context
@@ -1133,7 +1131,7 @@ On-device inference must account for power limits and thermal throttling, not on
 
 # Module 20: Privacy, security and responsible AI
 
-### Lessons
+### 20.1 Lessons
 
 1. On-device privacy benefits
 2. Sensitive prompt handling
@@ -1148,7 +1146,7 @@ On-device inference must account for power limits and thermal throttling, not on
 11. Human review
 12. Clear limitations
 
-### Important principle
+### 20.2 Important principle
 
 ```text
 On-device inference reduces data transfer.
@@ -1156,7 +1154,7 @@ On-device inference reduces data transfer.
 It does not automatically make the entire application private.
 ```
 
-### Student exercise
+### 20.3 Student exercise
 
 Audit the application for every place where prompt or response data could leave the device.
 
@@ -1168,7 +1166,7 @@ Instead of ending with a generic chatbot, build one focused feature.
 
 For beginners, I recommend an **Offline React Native Learning Assistant**.
 
-### Features
+### 21.1 Features
 
 * explain a React Native term
 * simplify an error message
@@ -1177,7 +1175,7 @@ For beginners, I recommend an **Offline React Native Learning Assistant**.
 * create interview questions
 * work without internet
 
-### Guardrails
+### 21.2 Guardrails
 
 * state that generated code needs review
 * limit response length
@@ -1188,9 +1186,9 @@ For beginners, I recommend an **Offline React Native Learning Assistant**.
 
 # Module 22: Final project
 
-## Project: Offline AI Assistant with Gemma 4 E2B
+## 22.1 Project: Offline AI Assistant with Gemma 4 E2B
 
-### Required features
+### 22.1.1 Required features
 
 * model download screen
 * progress and model status
@@ -1205,5 +1203,3 @@ For beginners, I recommend an **Offline React Native Learning Assistant**.
 * offline indicator
 * error handling
 * privacy notice
-
-
