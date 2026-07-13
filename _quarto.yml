@@ -8,6 +8,7 @@ book:
   author: "Subrata Kumar Das"
   chapters:
     - index.md
+    - book/title-page.md
     - book/course-draft.md
 
 format:
@@ -15,6 +16,7 @@ format:
     toc: true
     number-sections: false
     code-copy: true
+    css: assets/book.css
   pdf:
     toc: true
     number-sections: false

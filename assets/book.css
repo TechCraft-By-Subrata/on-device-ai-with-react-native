@@ -1,0 +1,75 @@
+body:has(.cover-page) .quarto-title-block,
+body:has(.cover-page) .quarto-page-breadcrumbs,
+body:has(.cover-page) #quarto-margin-sidebar,
+body:has(.title-page) .quarto-title-block,
+body:has(.title-page) .quarto-page-breadcrumbs,
+body:has(.title-page) #quarto-margin-sidebar {
+  display: none;
+}
+
+main.content:has(.cover-page),
+main.content:has(.title-page) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cover-page {
+  min-height: 100vh;
+}
+
+.cover-page-image {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  object-fit: cover;
+}
+
+.title-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 14vh 8vw 8vh;
+  box-sizing: border-box;
+}
+
+.title-page-copy {
+  max-width: 52rem;
+}
+
+.title-page-copy h1 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.8rem, 4.8vw, 5rem);
+  line-height: 1.05;
+}
+
+.title-page-copy h2 {
+  margin-bottom: 2rem;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+}
+
+.title-page-copy h3 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+}
+
+.title-page-sketch {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1rem;
+  width: min(42vw, 34rem);
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .title-page {
+    padding: 10vh 1.5rem 14rem;
+  }
+
+  .title-page-sketch {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    width: min(70vw, 22rem);
+  }
+}
