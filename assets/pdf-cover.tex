@@ -1,0 +1,11 @@
+\usepackage{graphicx}
+\usepackage{geometry}
+
+\AtBeginDocument{%
+  \begin{titlepage}
+    \newgeometry{margin=0in}
+    \thispagestyle{empty}
+    \noindent\includegraphics[width=\paperwidth,height=\paperheight]{assets/cover-page.png}
+    \restoregeometry
+  \end{titlepage}
+}

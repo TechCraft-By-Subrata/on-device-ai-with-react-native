@@ -18,6 +18,8 @@ format:
   pdf:
     toc: true
     number-sections: true
+    include-in-header:
+      - assets/pdf-cover.tex
 
 execute:
   freeze: auto
