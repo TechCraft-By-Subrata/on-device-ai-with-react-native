@@ -11,7 +11,7 @@ A good course promises:
 
 > Build a React Native app that runs Gemma 4 E2B directly on the device, understand how an AI model processes a prompt, and measure real inference performance.
 
-Gemma 4 E2B is suitable for this teaching approach because it is part of Google’s smaller, edge-oriented Gemma 4 lineup and supports text, image, and audio input with text output.
+Gemma 4 E2B is suitable for this teaching approach because it is part of Google’s smaller, edge-oriented Gemma 4 lineup and supports text, image, and audio input with text output. Google DeepMind also positions Gemma 4 E2B and E4B as efficient open models for mobile and IoT devices, which makes E2B a strong fit for a beginner on-device React Native course.
 
 The implementation track for this course should use the custom `react-native-gemma` package from:
 
@@ -23,10 +23,10 @@ That package should be presented as the primary React Native integration surface
 
 At the course level, students should understand `react-native-gemma` as the package that gives the app:
 
-- model download and storage checks
-- model file lifecycle management
-- model availability/status checks
-- on-device text generation through a simple React Native API
+* model download and storage checks
+* model file lifecycle management
+* model availability/status checks
+* on-device text generation through a simple React Native API
 
 The course does not need to teach the package internals in depth. It should teach how to use the package correctly inside a beginner-friendly app.
 
@@ -574,7 +574,7 @@ Response
 | Updates                | Server controlled | App/model update required     |
 | Latency                | Includes network  | No network, but local compute |
 
-ExecuTorch is specifically designed for efficient inference on edge devices, including phones and embedded systems. ([PyTorch Docs][4])
+Efficient on-device inference runtimes are designed to execute models on edge devices such as phones and embedded systems.
 
 ### Important teaching point
 
@@ -600,11 +600,9 @@ React Native UI
       ↓
 React hook or service
       ↓
-React Native ExecuTorch
+react-native-gemma
       ↓
 Native bridge / New Architecture integration
-      ↓
-ExecuTorch runtime
       ↓
 Device CPU, GPU or accelerator
       ↓
@@ -622,13 +620,15 @@ Gemma 4 E2B model weights
 * cancellation
 * settings
 
-**React Native ExecuTorch**
+**react-native-gemma**
 
-* JavaScript-facing model APIs
+* JavaScript-facing model APIs used by the app
 * model resource handling
 * inference lifecycle
+* text generation entry point for the app
+* the primary package students work with in the course
 
-**ExecuTorch**
+**Native inference layer**
 
 * loads and executes the model
 * runs native operators
@@ -639,7 +639,7 @@ Gemma 4 E2B model weights
 * contains architecture and trained weights
 * produces token probabilities
 
-React Native ExecuTorch provides React Native APIs around on-device execution, while ExecuTorch supplies the underlying native inference runtime. ([GitHub][5])
+The course should explain that `react-native-gemma` is the app-facing package students use throughout the implementation. In practice, students should use it to check storage, download the model, confirm the model file exists locally, and call the text-generation API. Internal runtime details should stay secondary unless they are needed for architecture understanding or debugging.
 
 ---
 
@@ -661,14 +661,14 @@ React Native ExecuTorch provides React Native APIs around on-device execution, w
    * physical device availability
    * free device storage
 
-3. Explain why Expo Go is generally not sufficient for arbitrary native AI libraries.
+3. Explain why Expo Go is generally not sufficient for arbitrary native AI libraries such as `react-native-gemma`.
 
 4. Explain simulator versus physical device:
 
    * simulator is useful for UI development
    * physical device gives meaningful inference, thermal and memory results
 
-React Native ExecuTorch supports Expo and bare React Native projects, but it requires React Native’s New Architecture and needs the appropriate model resource-fetcher setup. ([SWMansion Docs][6])
+The course setup should validate that the custom `react-native-gemma` package works with the selected React Native project structure, React Native’s New Architecture, and the required model resource setup.
 
 ### Deliverable
 
@@ -682,14 +682,14 @@ A device-readiness checklist.
 
 1. Create the application
 2. Enable or confirm New Architecture
-3. Install React Native ExecuTorch
-4. Install the correct resource fetcher
-5. Initialise ExecuTorch
+3. Install the custom `react-native-gemma` package
+4. Install or configure any required model resource integration
+5. Initialise `react-native-gemma` and verify its native module is available
 6. Build iOS
 7. Build Android
 8. Verify the native setup before adding the model
 
-The current setup requires initialising ExecuTorch with a resource-fetcher adapter before using its APIs. Because library APIs can change, pin course versions and provide a tested starter repository. ([SWMansion Docs][6])
+The current setup should document exactly how `react-native-gemma` is initialised, how it locates or downloads model resources, and how the app calls its text-generation API. Because library APIs can change, pin course versions and provide a tested starter repository.
 
 ### Teaching strategy
 
@@ -833,6 +833,8 @@ Write a JavaScript function that adds two numbers.
 * agents
 
 The first success should be one prompt producing one answer.
+
+At this stage, students should call the text-generation API exposed by `react-native-gemma` rather than building custom native inference plumbing themselves.
 
 ---
 
@@ -1125,7 +1127,7 @@ You can introduce the name **KV cache** without teaching matrix mathematics.
 * unload during prolonged inactivity, depending on UX
 * test on lower-end hardware
 
-On-device inference must account for power limits and thermal throttling, not only raw model speed. ([ExecuTorch][7])
+On-device inference must account for power limits and thermal throttling, not only raw model speed.
 
 ---
 
@@ -1235,20 +1237,20 @@ The student should be able to explain:
 
 I suggest approximately **8–10 hours** for a meaningful beginner course.
 
-| Section                           |      Duration |
-| --------------------------------- | ------------: |
-| AI foundations                    |    60 minutes |
-| Essential terminology             |    75 minutes |
-| How language models generate text |    45 minutes |
-| Cloud versus on-device AI         |    30 minutes |
-| React Native and ExecuTorch setup |    60 minutes |
-| Downloading and loading Gemma     |    45 minutes |
-| First inference implementation    |    60 minutes |
-| Streaming and chat UI             |    60 minutes |
-| Prompting and generation settings |    45 minutes |
-| Performance measurement           |    45 minutes |
-| Privacy, safety and limitations   |    30 minutes |
-| Final project and review          | 60–90 minutes |
+| Section                                         |      Duration |
+| ----------------------------------------------- | ------------: |
+| AI foundations                                  |    60 minutes |
+| Essential terminology                           |    75 minutes |
+| How language models generate text               |    45 minutes |
+| Cloud versus on-device AI                       |    30 minutes |
+| React Native and `react-native-gemma` setup     |    60 minutes |
+| Downloading and loading Gemma                   |    45 minutes |
+| First inference implementation                  |    60 minutes |
+| Streaming and chat UI                           |    60 minutes |
+| Prompting and generation settings               |    45 minutes |
+| Performance measurement                         |    45 minutes |
+| Privacy, safety and limitations                 |    30 minutes |
+| Final project and review                        | 60–90 minutes |
 
 # Recommended teaching order
 
@@ -1284,7 +1286,7 @@ This order prevents the course from becoming only a package-integration tutorial
 
 # Topics to keep out of the beginner course
 
-These can become an advanced sequel:
+These should be deliberately excluded from this course and covered in an upcoming advanced course:
 
 * transformer mathematics
 * attention equations
@@ -1318,7 +1320,3 @@ A strong positioning line would be:
 [1]: https://ai.google.dev/gemma/docs/core/model_card_4?utm_source=chatgpt.com "Gemma 4 model card | Google AI for Developers"
 [2]: https://ai.google.dev/gemma/docs?utm_source=chatgpt.com "Gemma models overview - Google AI for Developers"
 [3]: https://ai.google.dev/gemma/docs/tune?utm_source=chatgpt.com "Gemma model fine-tuning | Google AI for Developers"
-[4]: https://docs.pytorch.org/executorch/stable/index.html?utm_source=chatgpt.com "Welcome to the ExecuTorch Documentation"
-[5]: https://github.com/software-mansion/react-native-executorch?utm_source=chatgpt.com "software-mansion/react-native-executorch"
-[6]: https://docs.swmansion.com/react-native-executorch/docs/fundamentals/getting-started?utm_source=chatgpt.com "Getting Started | React Native ExecuTorch"
-[7]: https://executorch.ai/?utm_source=chatgpt.com "ExecuTorch - On-Device AI Inference Powered by PyTorch"

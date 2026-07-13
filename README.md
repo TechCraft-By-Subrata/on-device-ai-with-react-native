@@ -2,6 +2,8 @@
 
 This repository contains the source for the **On-Device AI with React Native** book and course material.
 
+The course focuses on Gemma 4 E2B as an on-device teaching model. Google DeepMind positions Gemma 4 E2B and E4B as efficient open models for mobile and IoT devices, which aligns well with a beginner React Native course centered on offline inference.
+
 ## Read Online
 
 The full book is intended to be published as a static website on GitHub Pages.
