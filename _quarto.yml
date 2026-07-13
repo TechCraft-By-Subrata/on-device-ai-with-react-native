@@ -1,0 +1,23 @@
+project:
+  type: book
+  output-dir: _site
+
+book:
+  title: "On-Device AI with React Native"
+  subtitle: "From AI Basics to Gemma 4 Inference"
+  author: "Subrata Kumar Das"
+  chapters:
+    - index.md
+    - book/course-draft.md
+
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-copy: true
+  pdf:
+    toc: true
+    number-sections: true
+
+execute:
+  freeze: auto
