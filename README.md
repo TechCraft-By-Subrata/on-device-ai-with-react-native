@@ -24,6 +24,26 @@ At the course level, students should understand `react-native-gemma` as the pack
 
 The course does not need to teach the package internals in depth. It should teach how to use the package correctly inside a beginner-friendly app.
 
+## Chapter series
+
+The series alternates short theory lessons with practical app milestones so learners understand a concept and then immediately use it.
+
+| Chapter | Type | Outcome |
+|---|---|---|
+| [Build the Chat Screen](https://techcraft-by-subrata.github.io/on-device-ai-with-react-native/book/01-build-mock-chat-ui.html) | Practical | Build the custom chat UI and connect it to mocked responses. |
+| AI and Generative AI Fundamentals | Theory | Understand the difference between the app, model, prompt, inference, and output. |
+| Prepare the Mobile AI Project | Practical | Structure the two-screen app and add model-status placeholders. |
+| Language Models, Tokens, and Quantization | Theory | Learn the vocabulary needed to work with an on-device model. |
+| Build the Model Management Screen | Practical | Download, check, load, and remove the model. |
+| How On-Device Inference Works | Theory | Understand the mobile inference stack and its constraints. |
+| Replace the Mock with Gemma | Practical | Generate the first real response entirely on the device. |
+| Streaming, Context, and Performance | Theory | Understand progressive output, conversation context, and useful metrics. |
+| Stream and Measure Responses | Practical | Add streaming, cancellation, latency, and tokens-per-second reporting. |
+| Prompting and Responsible AI | Theory | Write better prompts and understand small-model limitations. |
+| Finish the Offline AI Assistant | Practical | Add controls, diagnostics, recovery states, and final polish. |
+
+Links will be added to this table as each chapter is published.
+
 # Module 1: What are AI, machine learning and generative AI?
 
 ## 1.1 Goal

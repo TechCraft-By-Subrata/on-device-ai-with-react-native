@@ -14,7 +14,17 @@
     "href": "book/course-draft.html",
     "title": "Course Curriculum",
     "section": "",
-    "text": "Module 1: What are AI, machine learning and generative AI?\nCourse Title: On-Device AI with React Native: From AI Basics to Gemma 4 Inference Course Sub-Title: Learn AI fundamentals, understand models and inference, and run Gemma 4 E2B directly on a mobile device.\nThis course teaches AI concepts only to the depth required to build and understand the React Native app. It should stay beginner-focused. Beginners do not need transformer mathematics first. They need a clear mental model, followed by a working implementation.\nA good course promises:\nGemma 4 E2B is suitable for this teaching approach because it is part of Google’s smaller, edge-oriented Gemma 4 lineup and supports text, image, and audio input with text output. Google DeepMind also positions Gemma 4 E2B and E4B as efficient open models for mobile and IoT devices, which makes E2B a strong fit for a beginner on-device React Native course.\nThe implementation track for this course should use the custom react-native-gemma package from the RNMastery package workspace.\nThat package should be presented as the primary React Native integration surface for the course.\nAt the course level, students should understand react-native-gemma as the package that gives the app:\nThe course does not need to teach the package internals in depth. It should teach how to use the package correctly inside a beginner-friendly app.",
+    "text": "Chapter series\nCourse Title: On-Device AI with React Native: From AI Basics to Gemma 4 Inference Course Sub-Title: Learn AI fundamentals, understand models and inference, and run Gemma 4 E2B directly on a mobile device.\nThis course teaches AI concepts only to the depth required to build and understand the React Native app. It should stay beginner-focused. Beginners do not need transformer mathematics first. They need a clear mental model, followed by a working implementation.\nA good course promises:\nGemma 4 E2B is suitable for this teaching approach because it is part of Google’s smaller, edge-oriented Gemma 4 lineup and supports text, image, and audio input with text output. Google DeepMind also positions Gemma 4 E2B and E4B as efficient open models for mobile and IoT devices, which makes E2B a strong fit for a beginner on-device React Native course.\nThe implementation track for this course should use the custom react-native-gemma package from the RNMastery package workspace.\nThat package should be presented as the primary React Native integration surface for the course.\nAt the course level, students should understand react-native-gemma as the package that gives the app:\nThe course does not need to teach the package internals in depth. It should teach how to use the package correctly inside a beginner-friendly app.\nThe series alternates short theory lessons with practical app milestones so learners understand a concept and then immediately use it.\nLinks will be added to this table as each chapter is published.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/course-draft.html#chapter-series",
+    "href": "book/course-draft.html#chapter-series",
+    "title": "Course Curriculum",
+    "section": "",
+    "text": "Chapter\nType\nOutcome\n\n\n\n\nBuild the Chat Screen\nPractical\nBuild the custom chat UI and connect it to mocked responses.\n\n\nAI and Generative AI Fundamentals\nTheory\nUnderstand the difference between the app, model, prompt, inference, and output.\n\n\nPrepare the Mobile AI Project\nPractical\nStructure the two-screen app and add model-status placeholders.\n\n\nLanguage Models, Tokens, and Quantization\nTheory\nLearn the vocabulary needed to work with an on-device model.\n\n\nBuild the Model Management Screen\nPractical\nDownload, check, load, and remove the model.\n\n\nHow On-Device Inference Works\nTheory\nUnderstand the mobile inference stack and its constraints.\n\n\nReplace the Mock with Gemma\nPractical\nGenerate the first real response entirely on the device.\n\n\nStreaming, Context, and Performance\nTheory\nUnderstand progressive output, conversation context, and useful metrics.\n\n\nStream and Measure Responses\nPractical\nAdd streaming, cancellation, latency, and tokens-per-second reporting.\n\n\nPrompting and Responsible AI\nTheory\nWrite better prompts and understand small-model limitations.\n\n\nFinish the Offline AI Assistant\nPractical\nAdd controls, diagnostics, recovery states, and final polish.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
     ]
@@ -277,6 +287,166 @@
     "text": "22.1 Project: Offline AI Assistant with Gemma 4 E2B\n\n22.1.1 Required features\n\nmodel download screen\nprogress and model status\nmodel loading\nprompt input\nstreamed response\nstop generation\ngeneration settings\nchat history\nclear conversation\nperformance metrics\noffline indicator\nerror handling\nprivacy notice",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Course Curriculum</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html",
+    "href": "book/01-build-mock-chat-ui.html",
+    "title": "Build the Chat Screen",
+    "section": "",
+    "text": "Video lesson\nIn this chapter, we will build the first of the app’s two screens: the chat screen.\nThe finished app will eventually contain:\nWe will not install or run an AI model yet. First, we need a working interface and a clear understanding of how a message moves through the app. To make that possible, the assistant will return a mocked response after a short delay.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#video-lesson",
+    "href": "book/01-build-mock-chat-ui.html#video-lesson",
+    "title": "Build the Chat Screen",
+    "section": "",
+    "text": "NoteVideo coming soon\n\n\n\nThe video for this chapter will appear here. Until then, follow the written lesson below.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#what-we-will-build",
+    "href": "book/01-build-mock-chat-ui.html#what-we-will-build",
+    "title": "Build the Chat Screen",
+    "section": "What we will build",
+    "text": "What we will build\nBy the end of the chapter, the screen will have:\n\na header showing that the assistant is using a mock model;\na scrollable conversation built with FlatList;\ndifferent bubbles for user and assistant messages;\nquick-prompt chips built with Pressable;\na multiline composer built with TextInput;\na liquid-glass send button from Mazic UI; and\na short simulated delay before the assistant replies.\n\nThe important data flow is:\nUser enters a prompt\n        ↓\nAdd the user message to state\n        ↓\nShow the generating state\n        ↓\nCreate a mocked response\n        ↓\nAdd the assistant message to state\nLater, we will replace only the mocked-response step with react-native-gemma. The chat UI can remain largely unchanged.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#before-you-begin",
+    "href": "book/01-build-mock-chat-ui.html#before-you-begin",
+    "title": "Build the Chat Screen",
+    "section": "Before you begin",
+    "text": "Before you begin\nThis lesson assumes that you already have a React Native TypeScript application and can run it on Android or iOS.\nWe will use Mazic UI 0.3.0. This is important because earlier releases do not contain every component used in this chapter.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#step-1-install-mazic-ui",
+    "href": "book/01-build-mock-chat-ui.html#step-1-install-mazic-ui",
+    "title": "Build the Chat Screen",
+    "section": "Step 1: Install Mazic UI",
+    "text": "Step 1: Install Mazic UI\nFrom the React Native project directory, run:\nnpm install @tcbs/react-native-mazic-ui@0.3.0 @tcbs/react-native-exception-handler react-native-safe-area-context react-native-mmkv@4.3.2 react-native-nitro-modules@0.35.10\nMazic UI uses MMKV for theme persistence, and MMKV 4 uses Nitro Modules. Install react-native-mmkv and react-native-nitro-modules as direct application dependencies, even though npm may already show them as transitive Mazic UI dependencies. React Native’s native autolinking scan needs to discover both packages from the app dependency list.\nFor an iOS project, install the native pods after adding native dependencies:\nnpx pod-install\nThen rebuild the application. A normal JavaScript refresh is not enough after installing a package that contains native code.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#step-2-create-the-message-type",
+    "href": "book/01-build-mock-chat-ui.html#step-2-create-the-message-type",
+    "title": "Build the Chat Screen",
+    "section": "Step 2: Create the message type",
+    "text": "Step 2: Create the message type\nCreate a folder named src, and inside it create types.ts:\nexport type ChatRole = 'user' | 'assistant';\n\nexport type ChatMessage = {\n  id: string;\n  role: ChatRole;\n  text: string;\n};\nEach message needs only three values for now:\n\nid gives FlatList a stable key;\nrole tells the UI which bubble style to use; and\ntext contains the visible message.\n\nKeeping this type small is deliberate. We can add timestamps, token counts, images, or generation statistics when the app actually needs them.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#step-3-create-the-mocked-model",
+    "href": "book/01-build-mock-chat-ui.html#step-3-create-the-mocked-model",
+    "title": "Build the Chat Screen",
+    "section": "Step 3: Create the mocked model",
+    "text": "Step 3: Create the mocked model\nCreate src/mockAssistant.ts:\nconst MOCK_DELAY_MS = 700;\n\nfunction createMockReply(prompt: string) {\n  const normalizedPrompt = prompt.toLowerCase();\n\n  if (normalizedPrompt.includes('react native')) {\n    return 'React Native lets us build Android and iOS apps using React and native platform components.';\n  }\n\n  if (normalizedPrompt.includes('gemma')) {\n    return 'Gemma will answer this prompt on the device in a later chapter. For now, this is a mocked response.';\n  }\n\n  return `This is a mocked reply to: “${prompt}”`;\n}\n\nexport function getMockAssistantReply(prompt: string) {\n  return new Promise&lt;string&gt;((resolve) =&gt; {\n    setTimeout(() =&gt; {\n      resolve(createMockReply(prompt));\n    }, MOCK_DELAY_MS);\n  });\n}\nThis function deliberately has an asynchronous API:\nconst reply = await getMockAssistantReply(prompt);\nReal model generation will also take time. By making the mock asynchronous now, we can design and test the loading state before adding Gemma.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#step-4-build-a-reusable-message-bubble",
+    "href": "book/01-build-mock-chat-ui.html#step-4-build-a-reusable-message-bubble",
+    "title": "Build the Chat Screen",
+    "section": "Step 4: Build a reusable message bubble",
+    "text": "Step 4: Build a reusable message bubble\nCreate src/MessageBubble.tsx:\nimport { StyleSheet, View } from 'react-native';\nimport { TcbsText } from '@tcbs/react-native-mazic-ui';\n\nimport type { ChatMessage } from './types';\n\ntype MessageBubbleProps = {\n  message: ChatMessage;\n};\n\nexport function MessageBubble({ message }: MessageBubbleProps) {\n  const isUser = message.role === 'user';\n\n  return (\n    &lt;View\n      style={[\n        styles.row,\n        isUser ? styles.userRow : styles.assistantRow,\n      ]}\n    &gt;\n      &lt;View\n        style={[\n          styles.bubble,\n          isUser ? styles.userBubble : styles.assistantBubble,\n        ]}\n      &gt;\n        &lt;TcbsText variant=\"caption\"&gt;\n          {isUser ? 'You' : 'Gemma'}\n        &lt;/TcbsText&gt;\n\n        &lt;TcbsText variant=\"body\"&gt;{message.text}&lt;/TcbsText&gt;\n      &lt;/View&gt;\n    &lt;/View&gt;\n  );\n}\n\nconst styles = StyleSheet.create({\n  row: {\n    width: '100%',\n    marginBottom: 12,\n  },\n  userRow: {\n    alignItems: 'flex-end',\n  },\n  assistantRow: {\n    alignItems: 'flex-start',\n  },\n  bubble: {\n    maxWidth: '84%',\n    gap: 4,\n    paddingHorizontal: 14,\n    paddingVertical: 10,\n    borderRadius: 18,\n  },\n  userBubble: {\n    backgroundColor: '#D9ECFF',\n    borderBottomRightRadius: 4,\n  },\n  assistantBubble: {\n    backgroundColor: '#F0F1F4',\n    borderBottomLeftRadius: 4,\n  },\n});\nTcbsText gives the app consistent typography while the surrounding View keeps the bubble layout under our control.\nThe message role decides both alignment and appearance. User messages move to the right; assistant messages stay on the left.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#step-5-build-a-quick-prompt-chip-with-pressable",
+    "href": "book/01-build-mock-chat-ui.html#step-5-build-a-quick-prompt-chip-with-pressable",
+    "title": "Build the Chat Screen",
+    "section": "Step 5: Build a quick-prompt chip with Pressable",
+    "text": "Step 5: Build a quick-prompt chip with Pressable\nCreate src/PromptChip.tsx:\nimport { Pressable, StyleSheet } from 'react-native';\nimport { TcbsText } from '@tcbs/react-native-mazic-ui';\n\ntype PromptChipProps = {\n  label: string;\n  onPress: () =&gt; void;\n  disabled?: boolean;\n};\n\nexport function PromptChip({\n  label,\n  onPress,\n  disabled = false,\n}: PromptChipProps) {\n  return (\n    &lt;Pressable\n      accessibilityRole=\"button\"\n      accessibilityLabel={`Ask: ${label}`}\n      disabled={disabled}\n      onPress={onPress}\n      style={({ pressed }) =&gt; [\n        styles.chip,\n        pressed && styles.pressed,\n        disabled && styles.disabled,\n      ]}\n    &gt;\n      &lt;TcbsText variant=\"caption\"&gt;{label}&lt;/TcbsText&gt;\n    &lt;/Pressable&gt;\n  );\n}\n\nconst styles = StyleSheet.create({\n  chip: {\n    paddingHorizontal: 12,\n    paddingVertical: 8,\n    borderWidth: 1,\n    borderColor: '#C8D2E1',\n    borderRadius: 999,\n    backgroundColor: '#FFFFFF',\n  },\n  pressed: {\n    opacity: 0.65,\n  },\n  disabled: {\n    opacity: 0.4,\n  },\n});\nPressable is useful when we want complete control over interaction styles. Its style callback tells us whether the user is currently pressing the component.\nNotice that the chip also has an accessibility role and label. A custom visual component should still explain its purpose to a screen reader.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#step-6-build-the-chat-screen",
+    "href": "book/01-build-mock-chat-ui.html#step-6-build-the-chat-screen",
+    "title": "Build the Chat Screen",
+    "section": "Step 6: Build the chat screen",
+    "text": "Step 6: Build the chat screen\nCreate src/ChatScreen.tsx:\nimport { useRef, useState } from 'react';\nimport {\n  FlatList,\n  KeyboardAvoidingView,\n  Platform,\n  StyleSheet,\n  TextInput,\n  View,\n} from 'react-native';\nimport {\n  TcbsText,\n  TcbsLiquidGlassButton,\n} from '@tcbs/react-native-mazic-ui';\n\nimport { getMockAssistantReply } from './mockAssistant';\nimport { MessageBubble } from './MessageBubble';\nimport { PromptChip } from './PromptChip';\nimport type { ChatMessage } from './types';\n\nconst STARTING_MESSAGES: ChatMessage[] = [\n  {\n    id: 'welcome-message',\n    role: 'assistant',\n    text: 'Hi! I am a mocked assistant for now. Ask me something about React Native or Gemma.',\n  },\n];\n\nconst QUICK_PROMPTS = [\n  'What is React Native?',\n  'What is Gemma?',\n];\n\nfunction createMessage(role: ChatMessage['role'], text: string): ChatMessage {\n  return {\n    id: `${role}-${Date.now()}-${Math.random()}`,\n    role,\n    text,\n  };\n}\n\nexport function ChatScreen() {\n  const listRef = useRef&lt;FlatList&lt;ChatMessage&gt;&gt;(null);\n  const [messages, setMessages] = useState(STARTING_MESSAGES);\n  const [input, setInput] = useState('');\n  const [isReplying, setIsReplying] = useState(false);\n\n  async function sendMessage(text = input) {\n    const prompt = text.trim();\n\n    if (!prompt || isReplying) {\n      return;\n    }\n\n    setMessages((current) =&gt; [\n      ...current,\n      createMessage('user', prompt),\n    ]);\n    setInput('');\n    setIsReplying(true);\n\n    try {\n      const reply = await getMockAssistantReply(prompt);\n\n      setMessages((current) =&gt; [\n        ...current,\n        createMessage('assistant', reply),\n      ]);\n    } finally {\n      setIsReplying(false);\n    }\n  }\n\n  return (\n    &lt;KeyboardAvoidingView\n      behavior={Platform.OS === 'ios' ? 'padding' : undefined}\n      style={styles.screen}\n    &gt;\n      &lt;View style={styles.header}&gt;\n        &lt;View&gt;\n          &lt;TcbsText variant=\"title\"&gt;Gemma Chat&lt;/TcbsText&gt;\n          &lt;TcbsText variant=\"caption\"&gt;Mock model • No download required&lt;/TcbsText&gt;\n        &lt;/View&gt;\n\n        &lt;View style={styles.statusDot} /&gt;\n      &lt;/View&gt;\n\n      &lt;FlatList\n        ref={listRef}\n        data={messages}\n        keyExtractor={(message) =&gt; message.id}\n        renderItem={({ item }) =&gt; &lt;MessageBubble message={item} /&gt;}\n        contentContainerStyle={styles.messageList}\n        keyboardShouldPersistTaps=\"handled\"\n        onContentSizeChange={() =&gt; {\n          listRef.current?.scrollToEnd({ animated: true });\n        }}\n      /&gt;\n\n      &lt;View style={styles.quickPrompts}&gt;\n        {QUICK_PROMPTS.map((prompt) =&gt; (\n          &lt;PromptChip\n            key={prompt}\n            label={prompt}\n            disabled={isReplying}\n            onPress={() =&gt; sendMessage(prompt)}\n          /&gt;\n        ))}\n      &lt;/View&gt;\n\n      &lt;View style={styles.composer}&gt;\n        &lt;TextInput\n          accessibilityLabel=\"Message\"\n          editable={!isReplying}\n          multiline\n          onChangeText={setInput}\n          placeholder=\"Message Gemma…\"\n          placeholderTextColor=\"#718096\"\n          style={styles.input}\n          value={input}\n        /&gt;\n\n        &lt;TcbsLiquidGlassButton\n          accessibilityHint=\"Sends your message to the assistant\"\n          disabled={!input.trim() || isReplying}\n          loading={isReplying}\n          onPress={() =&gt; sendMessage()}\n          size=\"sm\"\n          title=\"Send\"\n        /&gt;\n      &lt;/View&gt;\n    &lt;/KeyboardAvoidingView&gt;\n  );\n}\n\nconst styles = StyleSheet.create({\n  screen: {\n    flex: 1,\n    backgroundColor: '#F8FAFC',\n  },\n  header: {\n    flexDirection: 'row',\n    alignItems: 'center',\n    justifyContent: 'space-between',\n    paddingHorizontal: 20,\n    paddingVertical: 16,\n    borderBottomWidth: StyleSheet.hairlineWidth,\n    borderBottomColor: '#CBD5E1',\n  },\n  statusDot: {\n    width: 10,\n    height: 10,\n    borderRadius: 5,\n    backgroundColor: '#22C55E',\n  },\n  messageList: {\n    flexGrow: 1,\n    justifyContent: 'flex-end',\n    padding: 16,\n  },\n  quickPrompts: {\n    flexDirection: 'row',\n    flexWrap: 'wrap',\n    gap: 8,\n    paddingHorizontal: 16,\n    paddingBottom: 10,\n  },\n  composer: {\n    flexDirection: 'row',\n    alignItems: 'flex-end',\n    gap: 10,\n    padding: 12,\n    borderTopWidth: StyleSheet.hairlineWidth,\n    borderTopColor: '#CBD5E1',\n    backgroundColor: '#FFFFFF',\n  },\n  input: {\n    flex: 1,\n    minHeight: 44,\n    maxHeight: 120,\n    paddingHorizontal: 14,\n    paddingVertical: 10,\n    borderWidth: 1,\n    borderColor: '#CBD5E1',\n    borderRadius: 18,\n    backgroundColor: '#F8FAFC',\n    color: '#0F172A',\n    fontSize: 16,\n  },\n});\n\nUnderstanding the FlatList\nThe three most important props are:\n&lt;FlatList\n  data={messages}\n  keyExtractor={(message) =&gt; message.id}\n  renderItem={({ item }) =&gt; &lt;MessageBubble message={item} /&gt;}\n/&gt;\n\ndata is the array we want to display.\nkeyExtractor returns the stable identity of each item.\nrenderItem describes how one item should look.\n\nWe append messages to the end of the array, so the conversation is stored in normal reading order: oldest first and newest last.\n\n\nUnderstanding the composer\nTextInput is a controlled input:\n&lt;TextInput\n  onChangeText={setInput}\n  value={input}\n/&gt;\nThe visible value comes from React state. Every edit updates that state through setInput.\nThe Mazic UI button uses the same state to decide when it can be pressed:\n&lt;TcbsLiquidGlassButton\n  disabled={!input.trim() || isReplying}\n  loading={isReplying}\n  onPress={() =&gt; sendMessage()}\n  title=\"Send\"\n/&gt;\nAn empty message cannot be sent. While the mock assistant is replying, the button displays its loading state and prevents a second request.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#step-7-add-the-application-root-and-safe-area",
+    "href": "book/01-build-mock-chat-ui.html#step-7-add-the-application-root-and-safe-area",
+    "title": "Build the Chat Screen",
+    "section": "Step 7: Add the application root and safe area",
+    "text": "Step 7: Add the application root and safe area\nReplace the contents of App.tsx with:\nimport { StatusBar, StyleSheet } from 'react-native';\nimport {\n  SafeAreaProvider,\n  SafeAreaView,\n} from 'react-native-safe-area-context';\n\nimport { ChatScreen } from './src/ChatScreen';\n\nexport default function App() {\n  return (\n    &lt;SafeAreaProvider&gt;\n      &lt;SafeAreaView edges={['top', 'bottom']} style={styles.safeArea}&gt;\n        &lt;StatusBar barStyle=\"dark-content\" /&gt;\n        &lt;ChatScreen /&gt;\n      &lt;/SafeAreaView&gt;\n    &lt;/SafeAreaProvider&gt;\n  );\n}\n\nconst styles = StyleSheet.create({\n  safeArea: {\n    flex: 1,\n    backgroundColor: '#F8FAFC',\n  },\n});\nMazic UI components have usable default colors, so this first chapter does not initialize or persist a custom package theme. Our message surfaces use explicit colors to keep their styling easy to understand. We will centralize the palette when we add full theme support.\nThe SafeAreaView used here comes from react-native-safe-area-context, not from React Native core. React Native’s core SafeAreaView is deprecated. SafeAreaProvider supplies the device inset values, and edges={['top', 'bottom']} keeps the interface clear of system UI at both ends of the screen.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#step-8-run-and-verify-the-app",
+    "href": "book/01-build-mock-chat-ui.html#step-8-run-and-verify-the-app",
+    "title": "Build the Chat Screen",
+    "section": "Step 8: Run and verify the app",
+    "text": "Step 8: Run and verify the app\nStart the Metro development server and run the app using the commands appropriate for your project.\nVerify each behaviour:\n\nThe welcome message appears when the app starts.\nTapping a quick prompt immediately adds a user message.\nThe send button shows a loading state.\nA mocked assistant response appears after a short delay.\nEntering a custom message produces the fallback mock response.\nEmpty or whitespace-only messages cannot be sent.\nThe list scrolls to the latest message.\nThe keyboard does not cover the composer on iOS.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#common-problems",
+    "href": "book/01-build-mock-chat-ui.html#common-problems",
+    "title": "Build the Chat Screen",
+    "section": "Common problems",
+    "text": "Common problems\n\nA Mazic UI component is not exported\nThis chapter requires Mazic UI 0.3.0. Confirm that the installed package exports TcbsText and TcbsLiquidGlassButton. CustomText is the component’s source filename, not its public export name.\n\n\nNative module or MMKV error\nConfirm that both native packages are direct dependencies:\nnpm ls react-native-mmkv react-native-nitro-modules\nnpx react-native config\nThe React Native configuration output should list Android and iOS entries for both packages. Stop Metro, install iOS pods when applicable, and rebuild the native application. Reloading the JavaScript bundle cannot add Nitro Modules to an APK or iOS app that was already compiled.\n\n\nThe newest message is hidden\nConfirm that FlatList receives the onContentSizeChange callback and that its ref is attached to the same list.\n\n\nThe mock responds twice\nMake sure sendMessage is connected only to the send button’s onPress. Do not also submit the same multiline input from an unguarded keyboard event.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#what-we-learned",
+    "href": "book/01-build-mock-chat-ui.html#what-we-learned",
+    "title": "Build the Chat Screen",
+    "section": "What we learned",
+    "text": "What we learned\nWe now have a working chat experience without an AI model. More importantly, its responsibilities are separated:\n\nChatScreen owns conversation state and coordinates sending;\nMessageBubble renders one message;\nPromptChip demonstrates a reusable Pressable component;\nmockAssistant temporarily behaves like the model layer; and\nMazic UI supplies consistent typography, theme generation, and the liquid-glass action button.\n\nIn a later chapter, getMockAssistantReply(prompt) will be replaced by an on-device generation call. The screen will not need to know how the model performs inference—it will only wait for a response and display it.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#exercise",
+    "href": "book/01-build-mock-chat-ui.html#exercise",
+    "title": "Build the Chat Screen",
+    "section": "Exercise",
+    "text": "Exercise\nAdd one more quick prompt and teach createMockReply to return a special response for it. Do not change ChatScreen after adding the prompt to QUICK_PROMPTS. This is a small test of whether the UI and mock model are properly separated.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
+    ]
+  },
+  {
+    "objectID": "book/01-build-mock-chat-ui.html#chapter-checkpoint",
+    "href": "book/01-build-mock-chat-ui.html#chapter-checkpoint",
+    "title": "Build the Chat Screen",
+    "section": "Chapter checkpoint",
+    "text": "Chapter checkpoint\nBefore continuing, save a source-code checkpoint named:\nchapter-01-mock-chat-complete\nThe checkpoint should contain the working chat screen, the mock assistant, and no Gemma model integration.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
     ]
   }
 ]

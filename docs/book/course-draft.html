@@ -68,6 +68,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../book/01-build-mock-chat-ui.html" rel="next">
 <link href="../book/title-page.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -160,6 +161,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <a href="../book/course-draft.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Course Curriculum</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../book/01-build-mock-chat-ui.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Build the Chat Screen</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -170,7 +176,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#module-1-what-are-ai-machine-learning-and-generative-ai" id="toc-module-1-what-are-ai-machine-learning-and-generative-ai" class="nav-link active" data-scroll-target="#module-1-what-are-ai-machine-learning-and-generative-ai">Module 1: What are AI, machine learning and generative AI?</a>
+  <li><a href="#chapter-series" id="toc-chapter-series" class="nav-link active" data-scroll-target="#chapter-series">Chapter series</a></li>
+  <li><a href="#module-1-what-are-ai-machine-learning-and-generative-ai" id="toc-module-1-what-are-ai-machine-learning-and-generative-ai" class="nav-link" data-scroll-target="#module-1-what-are-ai-machine-learning-and-generative-ai">Module 1: What are AI, machine learning and generative AI?</a>
   <ul class="collapse">
   <li><a href="#goal" id="toc-goal" class="nav-link" data-scroll-target="#goal">1.1 Goal</a></li>
   <li><a href="#lessons" id="toc-lessons" class="nav-link" data-scroll-target="#lessons">1.2 Lessons</a></li>
@@ -376,6 +383,77 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>on-device text generation through a simple React Native API</li>
 </ul>
 <p>The course does not need to teach the package internals in depth. It should teach how to use the package correctly inside a beginner-friendly app.</p>
+<section id="chapter-series" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-series">Chapter series</h2>
+<p>The series alternates short theory lessons with practical app milestones so learners understand a concept and then immediately use it.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Chapter</th>
+<th>Type</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../book/01-build-mock-chat-ui.html">Build the Chat Screen</a></td>
+<td>Practical</td>
+<td>Build the custom chat UI and connect it to mocked responses.</td>
+</tr>
+<tr class="even">
+<td>AI and Generative AI Fundamentals</td>
+<td>Theory</td>
+<td>Understand the difference between the app, model, prompt, inference, and output.</td>
+</tr>
+<tr class="odd">
+<td>Prepare the Mobile AI Project</td>
+<td>Practical</td>
+<td>Structure the two-screen app and add model-status placeholders.</td>
+</tr>
+<tr class="even">
+<td>Language Models, Tokens, and Quantization</td>
+<td>Theory</td>
+<td>Learn the vocabulary needed to work with an on-device model.</td>
+</tr>
+<tr class="odd">
+<td>Build the Model Management Screen</td>
+<td>Practical</td>
+<td>Download, check, load, and remove the model.</td>
+</tr>
+<tr class="even">
+<td>How On-Device Inference Works</td>
+<td>Theory</td>
+<td>Understand the mobile inference stack and its constraints.</td>
+</tr>
+<tr class="odd">
+<td>Replace the Mock with Gemma</td>
+<td>Practical</td>
+<td>Generate the first real response entirely on the device.</td>
+</tr>
+<tr class="even">
+<td>Streaming, Context, and Performance</td>
+<td>Theory</td>
+<td>Understand progressive output, conversation context, and useful metrics.</td>
+</tr>
+<tr class="odd">
+<td>Stream and Measure Responses</td>
+<td>Practical</td>
+<td>Add streaming, cancellation, latency, and tokens-per-second reporting.</td>
+</tr>
+<tr class="even">
+<td>Prompting and Responsible AI</td>
+<td>Theory</td>
+<td>Write better prompts and understand small-model limitations.</td>
+</tr>
+<tr class="odd">
+<td>Finish the Offline AI Assistant</td>
+<td>Practical</td>
+<td>Add controls, diagnostics, recovery states, and final polish.</td>
+</tr>
+</tbody>
+</table>
+<p>Links will be added to this table as each chapter is published.</p>
+</section>
 <section id="module-1-what-are-ai-machine-learning-and-generative-ai" class="level1">
 <h1>Module 1: What are AI, machine learning and generative AI?</h1>
 <section id="goal" class="level2">
@@ -1949,6 +2027,9 @@ It does not automatically make the entire application private.</code></pre>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../book/01-build-mock-chat-ui.html" class="pagination-link" aria-label="Build the Chat Screen">
+        <span class="nav-page-text"><span class="chapter-title">Build the Chat Screen</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
