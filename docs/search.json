@@ -448,5 +448,165 @@
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Build the Chat Screen</span>"
     ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html",
+    "href": "book/02-ai-generative-ai-fundamentals.html",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "",
+    "text": "Video lesson\nIn the previous chapter, we built a chat screen that returns a mocked response. It looks a little like an AI assistant, but it does not use an AI model.\nThat distinction is the focus of this chapter. Before we put a real model on a phone, we need a clear mental model of what the software is doing and which part is actually AI.\nEstimated time: 15–20 minutes\nBy the end of the chapter, you will be able to explain:",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#video-lesson",
+    "href": "book/02-ai-generative-ai-fundamentals.html#video-lesson",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "",
+    "text": "NoteVideo coming soon\n\n\n\nThe video for this chapter will appear here. Until then, follow the written lesson below.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#start-with-the-app-we-built",
+    "href": "book/02-ai-generative-ai-fundamentals.html#start-with-the-app-we-built",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "Start with the app we built",
+    "text": "Start with the app we built\nOur mock assistant examines the prompt and follows rules written by a developer:\nfunction createMockReply(prompt: string) {\n  const normalizedPrompt = prompt.toLowerCase();\n\n  if (normalizedPrompt.includes('react native')) {\n    return 'React Native lets us build Android and iOS apps using React and native platform components.';\n  }\n\n  if (normalizedPrompt.includes('gemma')) {\n    return 'Gemma will answer this prompt on the device in a later chapter.';\n  }\n\n  return `This is a mocked reply to: “${prompt}”`;\n}\nThis is useful software, but its behaviour is completely specified by the code. The function does not learn language patterns. It checks two conditions and chooses one of three response branches.\nTry these prompts in the app:\nWhat is React Native?\nExplain React Native to a beginner.\nWhich framework lets me build native apps with React?\nThe first two contain the words react native, so they receive the same stored response. The third means something similar, but it misses that condition and receives the fallback response.\nThis gives us a useful comparison for the rest of the chapter.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#what-is-artificial-intelligence",
+    "href": "book/02-ai-generative-ai-fundamentals.html#what-is-artificial-intelligence",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "What is artificial intelligence?",
+    "text": "What is artificial intelligence?\nArtificial intelligence, or AI, is a broad field concerned with making software perform tasks that appear to require intelligence. Those tasks may include:\n\nrecognizing an object in a photo;\nrecommending a song;\nunderstanding spoken words;\ntranslating text; or\nresponding to a question.\n\nNot every clever or automated program is AI. A calculator applies rules written by people. A timer follows a fixed schedule. Our mock assistant chooses from responses written in advance.\nAn AI system usually handles inputs that would be impractical to cover with a separate hand-written rule for every possibility. A language model, for example, can respond to many sentences it was never explicitly given as application code.\n\n\n\n\n\n\nTipA practical question\n\n\n\nAsk: “Did a developer directly specify every response, or does a trained model use learned patterns to produce a result?” The answer often reveals whether you are looking at ordinary rule-based logic or a machine-learning system.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#ai-and-machine-learning-are-not-synonyms",
+    "href": "book/02-ai-generative-ai-fundamentals.html#ai-and-machine-learning-are-not-synonyms",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "AI and machine learning are not synonyms",
+    "text": "AI and machine learning are not synonyms\nArtificial intelligence is the larger goal or field. Machine learning is one approach used to build AI systems.\nArtificial intelligence\n        └── Machine learning\n                └── Generative machine-learning models\nIn traditional programming, a developer writes rules and the computer applies them to data:\nRules + data → answer\nIn machine learning, a training process examines many examples and adjusts a model so it can capture useful patterns:\nTraining examples + learning process → trained model\nAfter training, an application can give new input to that model:\nNew input + trained model → prediction\nThe word learning can be misleading. A model does not study or understand exactly as a person does. During training, numerical values inside the model are adjusted so that its predictions improve according to a training objective.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#traditional-machine-learning-and-generative-ai",
+    "href": "book/02-ai-generative-ai-fundamentals.html#traditional-machine-learning-and-generative-ai",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "Traditional machine learning and generative AI",
+    "text": "Traditional machine learning and generative AI\nMachine-learning systems can produce different kinds of predictions.\n\n\n\nTask\nInput\nOutput\n\n\n\n\nClassification\nA photo\nA category such as “cat”\n\n\nRegression\nDetails about a journey\nAn estimated travel time\n\n\nRecommendation\nListening history\nA ranked list of songs\n\n\nGeneration\nA written instruction\nNewly generated text\n\n\n\nA classifier chooses a category. A regression model estimates a numerical value. A generative AI model creates new content, such as text, images, audio, video, or code.\nOur course focuses on text generation. The user provides text, and the model generates a continuation that attempts to follow the instruction and context.\n“Generative” does not mean that the model retrieves one complete answer from a database. It produces an output from patterns captured during training. That is why the same prompt can sometimes produce different wording, especially when generation settings allow more variation.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#what-is-an-ai-model",
+    "href": "book/02-ai-generative-ai-fundamentals.html#what-is-an-ai-model",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "What is an AI model?",
+    "text": "What is an AI model?\nAn AI model is a learned mathematical system. Training produces the model by adjusting many numerical values, often called parameters or weights.\nFor this course, you can use a simple analogy:\nTraining = studying many examples\nModel = what was learned\nPrompt = the request\nInference = using the model to produce an answer\nThe analogy is useful, but it has limits. A model is not a person, does not have human experience, and does not automatically know whether an answer is true.\nThe model is also not the complete mobile app. It does not create our buttons, store our chat messages, request permissions, or decide how an error appears on screen. Those are application responsibilities.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#separate-the-app-from-the-model",
+    "href": "book/02-ai-generative-ai-fundamentals.html#separate-the-app-from-the-model",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "Separate the app from the model",
+    "text": "Separate the app from the model\nWhen our finished app handles a message, several parts will cooperate:\n\n\n\n\n\n\n\nPart\nResponsibility\n\n\n\n\nReact Native app\nCollect the prompt and display the conversation\n\n\nModel-management code\nMake the model file available on the device\n\n\nNative inference package\nPass generation options and prompt data to the model runtime\n\n\nModel\nUse learned patterns to predict and generate text\n\n\n\nThis separation explains why Chapter 1 was valuable even without AI. We built the application layer first. The mock currently stands in for the model and inference layers.\nChapter 1\nChat screen → mock function → rule-based response\n\nLater chapter\nChat screen → native inference package → Gemma model → generated response\nThe user may see a similar chat bubble in both cases, but the source of the response is fundamentally different.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#prompt-inference-and-output",
+    "href": "book/02-ai-generative-ai-fundamentals.html#prompt-inference-and-output",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "Prompt, inference, and output",
+    "text": "Prompt, inference, and output\nThese three words will appear throughout the course.\n\nPrompt\nA prompt is the input or instruction sent to the model. In the chat screen, it begins as text entered by the user.\nExplain React Native in one sentence.\nA prompt can include a question, a task, examples, constraints, or previous conversation. A later chapter will show how prompt wording affects results.\n\n\nInference\nInference is the process of running a trained model with new input to produce a result. Training creates the model; inference uses it.\nIn this course, on-device inference means that the model computation happens on the phone or tablet rather than sending the prompt to a hosted model service.\nInference requires time, memory, storage, and processing power. That is why our UI already has an asynchronous reply flow and a loading state.\n\n\nOutput\nThe output is what the inference process produces. For our chat feature, the useful output is generated text. The application reads that text and adds it to the message list as an assistant message.\nKeep the complete flow in mind:\nUser writes a prompt\n        ↓\nReact Native app validates the input\n        ↓\nApp asks the model runtime to perform inference\n        ↓\nModel generates an output\n        ↓\nApp displays the output in an assistant bubble",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#prediction-is-not-the-same-as-truth",
+    "href": "book/02-ai-generative-ai-fundamentals.html#prediction-is-not-the-same-as-truth",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "Prediction is not the same as truth",
+    "text": "Prediction is not the same as truth\nA text-generation model predicts plausible text from its learned patterns and the provided context. It is not automatically searching a trusted source, proving each statement, or checking the result against reality.\nThis leads to an important rule:\n\n\n\n\n\n\nWarningFluent does not mean factual\n\n\n\nA response can sound clear and confident while still being incomplete, outdated, or incorrect. Treat generated text as model output, not guaranteed truth.\n\n\nThe application should communicate limitations honestly, especially when a wrong answer could affect health, money, safety, or important decisions.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#guided-activity-identify-each-part",
+    "href": "book/02-ai-generative-ai-fundamentals.html#guided-activity-identify-each-part",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "Guided activity: identify each part",
+    "text": "Guided activity: identify each part\nConsider this interaction:\nThe user types: “Summarise why local inference can improve privacy.”\nThe app sends the text to a model already stored on the phone.\nThe model produces a short paragraph.\nThe app displays that paragraph in a chat bubble.\nMatch each item to its role:\n\n\n\nItem\nRole\n\n\n\n\nThe React Native chat screen\nApplication\n\n\n“Summarise why local inference can improve privacy.”\nPrompt\n\n\nThe trained Gemma file\nModel\n\n\nRunning the model with that prompt\nInference\n\n\nThe generated paragraph\nOutput\n\n\n\nNow compare it with Chapter 1. The chat screen is still the application and the user text is still the input, but createMockReply applies developer-written rules. No trained model performs inference.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#common-misconceptions",
+    "href": "book/02-ai-generative-ai-fundamentals.html#common-misconceptions",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "Common misconceptions",
+    "text": "Common misconceptions\n\n“The chat screen is the AI”\nThe screen is an interface. It can display mocked text, locally generated text, or text returned by a remote service. Its appearance does not tell us how the response was produced.\n\n\n“Machine learning and AI mean exactly the same thing”\nMachine learning is a major approach within AI, but AI is the broader term.\n\n\n“A model is continuously training while I chat”\nNormal inference uses an already trained model. A conversation can provide temporary context without changing the model’s trained weights.\n\n\n“Generated text must come from a stored answer”\nA generative model creates a sequence from learned patterns and the input context. It is not limited to a small set of responses written into our application.\n\n\n“A confident answer means the model knows the fact”\nConfidence in wording is not evidence of accuracy. Important claims still need verification.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#run-and-observe",
+    "href": "book/02-ai-generative-ai-fundamentals.html#run-and-observe",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "Run and observe",
+    "text": "Run and observe\nOpen the Chapter 1 app and complete this checklist:\n\nAsk the mock assistant, “What is React Native?”\nAsk the same question with different capitalization.\nAsk a similar question without the exact words react native.\nLocate the condition that chose each response in mockAssistant.ts.\nExplain why the delay created by setTimeout simulates waiting but is not inference.\nIdentify the exact function we will eventually replace with a real model call.\n\nYou should be able to connect every visible response to a branch in the source code. That is the evidence that the current assistant is rule-based and mocked.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#what-we-learned",
+    "href": "book/02-ai-generative-ai-fundamentals.html#what-we-learned",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "What we learned",
+    "text": "What we learned\n\nAI is the broad field of building systems that perform tasks associated with intelligence.\nMachine learning builds models by finding patterns in examples rather than requiring a hand-written rule for every case.\nGenerative AI produces new content; our app will use it to generate text.\nA model is a learned mathematical system, not the complete application.\nA prompt is input, inference is the act of running the model, and output is the result.\nThe Chapter 1 mock imitates an asynchronous model boundary but does not perform AI inference.\nGenerated text can be plausible without being correct.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#exercise",
+    "href": "book/02-ai-generative-ai-fundamentals.html#exercise",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "Exercise",
+    "text": "Exercise\nFor each item below, label it application, model, prompt, inference, or output:\n\nGemma 4 E2B\n“Write a friendly welcome message.”\nThe React Native chat screen\nRunning the trained model on the phone\nThe welcome message returned to the app\n\nThen write two or three sentences explaining why our createMockReply function is traditional rule-based software rather than a trained generative model.\n\n\n\n\n\n\nNoteCheck your answers\n\n\n\n\n\n\nModel: Gemma 4 E2B is the trained model used to generate output.\nPrompt: “Write a friendly welcome message” is the instruction given to the model.\nApplication: The React Native chat screen collects input and displays the conversation.\nInference: Running the trained model on the phone uses the model with new input.\nOutput: The returned welcome message is the result produced by inference.\n\ncreateMockReply is rule-based because a developer wrote the conditions and response patterns directly in the application code. It does not run a trained model or use learned language patterns to generate its reply.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
+  },
+  {
+    "objectID": "book/02-ai-generative-ai-fundamentals.html#chapter-checkpoint",
+    "href": "book/02-ai-generative-ai-fundamentals.html#chapter-checkpoint",
+    "title": "AI and Generative AI Fundamentals",
+    "section": "Chapter checkpoint",
+    "text": "Chapter checkpoint\nThis is a theory chapter, so no application code needs to change. Before continuing, confirm that you can explain how the application, prompt, model, inference, and output relate to one another:\nPrompt + trained model → inference → output\n                                      ↓\n                         displayed by the application\nKeep the source-code checkpoint from Chapter 1:\nchapter-01-mock-chat-complete\nIn the next chapter, we will prepare the two-screen project structure and add model-status placeholders without downloading or running Gemma yet.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>AI and Generative AI Fundamentals</span>"
+    ]
   }
 ]

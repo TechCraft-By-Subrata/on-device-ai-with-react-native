@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Understand AI, machine learning, generative AI, models, prompts, inference, and output through the chat app you already built.">
+
+<title>AI and Generative AI Fundamentals – On-Device AI with React Native</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../book/01-build-mock-chat-ui.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-ae5bfd2a28a766e8842bcde6b84df935.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../book/02-ai-generative-ai-fundamentals.html"><span class="chapter-title">AI and Generative AI Fundamentals</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">On-Device AI with React Native</a>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container">
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Cover</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../book/title-page.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Title Page</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../book/course-draft.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Course Curriculum</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../book/01-build-mock-chat-ui.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Build the Chat Screen</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../book/02-ai-generative-ai-fundamentals.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">AI and Generative AI Fundamentals</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+
+  <ul>
+  <li><a href="#video-lesson" id="toc-video-lesson" class="nav-link active" data-scroll-target="#video-lesson">Video lesson</a></li>
+  <li><a href="#start-with-the-app-we-built" id="toc-start-with-the-app-we-built" class="nav-link" data-scroll-target="#start-with-the-app-we-built">Start with the app we built</a></li>
+  <li><a href="#what-is-artificial-intelligence" id="toc-what-is-artificial-intelligence" class="nav-link" data-scroll-target="#what-is-artificial-intelligence">What is artificial intelligence?</a></li>
+  <li><a href="#ai-and-machine-learning-are-not-synonyms" id="toc-ai-and-machine-learning-are-not-synonyms" class="nav-link" data-scroll-target="#ai-and-machine-learning-are-not-synonyms">AI and machine learning are not synonyms</a></li>
+  <li><a href="#traditional-machine-learning-and-generative-ai" id="toc-traditional-machine-learning-and-generative-ai" class="nav-link" data-scroll-target="#traditional-machine-learning-and-generative-ai">Traditional machine learning and generative AI</a></li>
+  <li><a href="#what-is-an-ai-model" id="toc-what-is-an-ai-model" class="nav-link" data-scroll-target="#what-is-an-ai-model">What is an AI model?</a></li>
+  <li><a href="#separate-the-app-from-the-model" id="toc-separate-the-app-from-the-model" class="nav-link" data-scroll-target="#separate-the-app-from-the-model">Separate the app from the model</a></li>
+  <li><a href="#prompt-inference-and-output" id="toc-prompt-inference-and-output" class="nav-link" data-scroll-target="#prompt-inference-and-output">Prompt, inference, and output</a>
+  <ul class="collapse">
+  <li><a href="#prompt" id="toc-prompt" class="nav-link" data-scroll-target="#prompt">Prompt</a></li>
+  <li><a href="#inference" id="toc-inference" class="nav-link" data-scroll-target="#inference">Inference</a></li>
+  <li><a href="#output" id="toc-output" class="nav-link" data-scroll-target="#output">Output</a></li>
+  </ul></li>
+  <li><a href="#prediction-is-not-the-same-as-truth" id="toc-prediction-is-not-the-same-as-truth" class="nav-link" data-scroll-target="#prediction-is-not-the-same-as-truth">Prediction is not the same as truth</a></li>
+  <li><a href="#guided-activity-identify-each-part" id="toc-guided-activity-identify-each-part" class="nav-link" data-scroll-target="#guided-activity-identify-each-part">Guided activity: identify each part</a></li>
+  <li><a href="#common-misconceptions" id="toc-common-misconceptions" class="nav-link" data-scroll-target="#common-misconceptions">Common misconceptions</a>
+  <ul class="collapse">
+  <li><a href="#the-chat-screen-is-the-ai" id="toc-the-chat-screen-is-the-ai" class="nav-link" data-scroll-target="#the-chat-screen-is-the-ai">“The chat screen is the AI”</a></li>
+  <li><a href="#machine-learning-and-ai-mean-exactly-the-same-thing" id="toc-machine-learning-and-ai-mean-exactly-the-same-thing" class="nav-link" data-scroll-target="#machine-learning-and-ai-mean-exactly-the-same-thing">“Machine learning and AI mean exactly the same thing”</a></li>
+  <li><a href="#a-model-is-continuously-training-while-i-chat" id="toc-a-model-is-continuously-training-while-i-chat" class="nav-link" data-scroll-target="#a-model-is-continuously-training-while-i-chat">“A model is continuously training while I chat”</a></li>
+  <li><a href="#generated-text-must-come-from-a-stored-answer" id="toc-generated-text-must-come-from-a-stored-answer" class="nav-link" data-scroll-target="#generated-text-must-come-from-a-stored-answer">“Generated text must come from a stored answer”</a></li>
+  <li><a href="#a-confident-answer-means-the-model-knows-the-fact" id="toc-a-confident-answer-means-the-model-knows-the-fact" class="nav-link" data-scroll-target="#a-confident-answer-means-the-model-knows-the-fact">“A confident answer means the model knows the fact”</a></li>
+  </ul></li>
+  <li><a href="#run-and-observe" id="toc-run-and-observe" class="nav-link" data-scroll-target="#run-and-observe">Run and observe</a></li>
+  <li><a href="#what-we-learned" id="toc-what-we-learned" class="nav-link" data-scroll-target="#what-we-learned">What we learned</a></li>
+  <li><a href="#exercise" id="toc-exercise" class="nav-link" data-scroll-target="#exercise">Exercise</a></li>
+  <li><a href="#chapter-checkpoint" id="toc-chapter-checkpoint" class="nav-link" data-scroll-target="#chapter-checkpoint">Chapter checkpoint</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">AI and Generative AI Fundamentals</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+
+
+
+  </div>
+
+
+
+</header>
+
+
+<p>In the previous chapter, we built a chat screen that returns a mocked response. It looks a little like an AI assistant, but it does not use an AI model.</p>
+<p>That distinction is the focus of this chapter. Before we put a real model on a phone, we need a clear mental model of what the software is doing and which part is actually AI.</p>
+<p><strong>Estimated time:</strong> 15–20 minutes</p>
+<p>By the end of the chapter, you will be able to explain:</p>
+<ul>
+<li>the difference between traditional software and AI;</li>
+<li>how machine learning relates to AI;</li>
+<li>what makes generative AI different;</li>
+<li>what an AI model is; and</li>
+<li>how a prompt becomes an output during inference.</li>
+</ul>
+<section id="video-lesson" class="level2">
+<h2 class="anchored" data-anchor-id="video-lesson">Video lesson</h2>
+<!-- Replace VIDEO_ID after the YouTube lesson is published. -->
+<div class="callout callout-style-default callout-note callout-titled" title="Video coming soon">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Video coming soon
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The video for this chapter will appear here. Until then, follow the written lesson below.</p>
+</div>
+</div>
+<!--
+<iframe
+  width="100%"
+  height="480"
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="AI and generative AI fundamentals"
+  frameborder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen>
+</iframe>
+-->
+</section>
+<section id="start-with-the-app-we-built" class="level2">
+<h2 class="anchored" data-anchor-id="start-with-the-app-we-built">Start with the app we built</h2>
+<p>Our mock assistant examines the prompt and follows rules written by a developer:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode ts code-with-copy"><code class="sourceCode typescript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">createMockReply</span>(prompt<span class="op">:</span> <span class="dt">string</span>) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> normalizedPrompt <span class="op">=</span> prompt<span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (normalizedPrompt<span class="op">.</span><span class="fu">includes</span>(<span class="st">'react native'</span>)) {</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">'React Native lets us build Android and iOS apps using React and native platform components.'</span><span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (normalizedPrompt<span class="op">.</span><span class="fu">includes</span>(<span class="st">'gemma'</span>)) {</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">'Gemma will answer this prompt on the device in a later chapter.'</span><span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="vs">`This is a mocked reply to: “</span><span class="sc">${</span>prompt<span class="sc">}</span><span class="vs">”`</span><span class="op">;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This is useful software, but its behaviour is completely specified by the code. The function does not learn language patterns. It checks two conditions and chooses one of three response branches.</p>
+<p>Try these prompts in the app:</p>
+<pre class="text"><code>What is React Native?
+Explain React Native to a beginner.
+Which framework lets me build native apps with React?</code></pre>
+<p>The first two contain the words <code>react native</code>, so they receive the same stored response. The third means something similar, but it misses that condition and receives the fallback response.</p>
+<p>This gives us a useful comparison for the rest of the chapter.</p>
+</section>
+<section id="what-is-artificial-intelligence" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-artificial-intelligence">What is artificial intelligence?</h2>
+<p>Artificial intelligence, or <strong>AI</strong>, is a broad field concerned with making software perform tasks that appear to require intelligence. Those tasks may include:</p>
+<ul>
+<li>recognizing an object in a photo;</li>
+<li>recommending a song;</li>
+<li>understanding spoken words;</li>
+<li>translating text; or</li>
+<li>responding to a question.</li>
+</ul>
+<p>Not every clever or automated program is AI. A calculator applies rules written by people. A timer follows a fixed schedule. Our mock assistant chooses from responses written in advance.</p>
+<p>An AI system usually handles inputs that would be impractical to cover with a separate hand-written rule for every possibility. A language model, for example, can respond to many sentences it was never explicitly given as application code.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="A practical question">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>A practical question
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ask: “Did a developer directly specify every response, or does a trained model use learned patterns to produce a result?” The answer often reveals whether you are looking at ordinary rule-based logic or a machine-learning system.</p>
+</div>
+</div>
+</section>
+<section id="ai-and-machine-learning-are-not-synonyms" class="level2">
+<h2 class="anchored" data-anchor-id="ai-and-machine-learning-are-not-synonyms">AI and machine learning are not synonyms</h2>
+<p><strong>Artificial intelligence</strong> is the larger goal or field. <strong>Machine learning</strong> is one approach used to build AI systems.</p>
+<pre class="text"><code>Artificial intelligence
+        └── Machine learning
+                └── Generative machine-learning models</code></pre>
+<p>In traditional programming, a developer writes rules and the computer applies them to data:</p>
+<pre class="text"><code>Rules + data → answer</code></pre>
+<p>In machine learning, a training process examines many examples and adjusts a model so it can capture useful patterns:</p>
+<pre class="text"><code>Training examples + learning process → trained model</code></pre>
+<p>After training, an application can give new input to that model:</p>
+<pre class="text"><code>New input + trained model → prediction</code></pre>
+<p>The word <strong>learning</strong> can be misleading. A model does not study or understand exactly as a person does. During training, numerical values inside the model are adjusted so that its predictions improve according to a training objective.</p>
+</section>
+<section id="traditional-machine-learning-and-generative-ai" class="level2">
+<h2 class="anchored" data-anchor-id="traditional-machine-learning-and-generative-ai">Traditional machine learning and generative AI</h2>
+<p>Machine-learning systems can produce different kinds of predictions.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Classification</td>
+<td>A photo</td>
+<td>A category such as “cat”</td>
+</tr>
+<tr class="even">
+<td>Regression</td>
+<td>Details about a journey</td>
+<td>An estimated travel time</td>
+</tr>
+<tr class="odd">
+<td>Recommendation</td>
+<td>Listening history</td>
+<td>A ranked list of songs</td>
+</tr>
+<tr class="even">
+<td>Generation</td>
+<td>A written instruction</td>
+<td>Newly generated text</td>
+</tr>
+</tbody>
+</table>
+<p>A classifier chooses a category. A regression model estimates a numerical value. A <strong>generative AI</strong> model creates new content, such as text, images, audio, video, or code.</p>
+<p>Our course focuses on text generation. The user provides text, and the model generates a continuation that attempts to follow the instruction and context.</p>
+<p>“Generative” does not mean that the model retrieves one complete answer from a database. It produces an output from patterns captured during training. That is why the same prompt can sometimes produce different wording, especially when generation settings allow more variation.</p>
+</section>
+<section id="what-is-an-ai-model" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-an-ai-model">What is an AI model?</h2>
+<p>An AI model is a learned mathematical system. Training produces the model by adjusting many numerical values, often called <strong>parameters</strong> or <strong>weights</strong>.</p>
+<p>For this course, you can use a simple analogy:</p>
+<pre class="text"><code>Training = studying many examples
+Model = what was learned
+Prompt = the request
+Inference = using the model to produce an answer</code></pre>
+<p>The analogy is useful, but it has limits. A model is not a person, does not have human experience, and does not automatically know whether an answer is true.</p>
+<p>The model is also not the complete mobile app. It does not create our buttons, store our chat messages, request permissions, or decide how an error appears on screen. Those are application responsibilities.</p>
+</section>
+<section id="separate-the-app-from-the-model" class="level2">
+<h2 class="anchored" data-anchor-id="separate-the-app-from-the-model">Separate the app from the model</h2>
+<p>When our finished app handles a message, several parts will cooperate:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>React Native app</td>
+<td>Collect the prompt and display the conversation</td>
+</tr>
+<tr class="even">
+<td>Model-management code</td>
+<td>Make the model file available on the device</td>
+</tr>
+<tr class="odd">
+<td>Native inference package</td>
+<td>Pass generation options and prompt data to the model runtime</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td>Use learned patterns to predict and generate text</td>
+</tr>
+</tbody>
+</table>
+<p>This separation explains why Chapter 1 was valuable even without AI. We built the application layer first. The mock currently stands in for the model and inference layers.</p>
+<pre class="text"><code>Chapter 1
+Chat screen → mock function → rule-based response
+
+Later chapter
+Chat screen → native inference package → Gemma model → generated response</code></pre>
+<p>The user may see a similar chat bubble in both cases, but the source of the response is fundamentally different.</p>
+</section>
+<section id="prompt-inference-and-output" class="level2">
+<h2 class="anchored" data-anchor-id="prompt-inference-and-output">Prompt, inference, and output</h2>
+<p>These three words will appear throughout the course.</p>
+<section id="prompt" class="level3">
+<h3 class="anchored" data-anchor-id="prompt">Prompt</h3>
+<p>A <strong>prompt</strong> is the input or instruction sent to the model. In the chat screen, it begins as text entered by the user.</p>
+<pre class="text"><code>Explain React Native in one sentence.</code></pre>
+<p>A prompt can include a question, a task, examples, constraints, or previous conversation. A later chapter will show how prompt wording affects results.</p>
+</section>
+<section id="inference" class="level3">
+<h3 class="anchored" data-anchor-id="inference">Inference</h3>
+<p><strong>Inference</strong> is the process of running a trained model with new input to produce a result. Training creates the model; inference uses it.</p>
+<p>In this course, <strong>on-device inference</strong> means that the model computation happens on the phone or tablet rather than sending the prompt to a hosted model service.</p>
+<p>Inference requires time, memory, storage, and processing power. That is why our UI already has an asynchronous reply flow and a loading state.</p>
+</section>
+<section id="output" class="level3">
+<h3 class="anchored" data-anchor-id="output">Output</h3>
+<p>The <strong>output</strong> is what the inference process produces. For our chat feature, the useful output is generated text. The application reads that text and adds it to the message list as an assistant message.</p>
+<p>Keep the complete flow in mind:</p>
+<pre class="text"><code>User writes a prompt
+        ↓
+React Native app validates the input
+        ↓
+App asks the model runtime to perform inference
+        ↓
+Model generates an output
+        ↓
+App displays the output in an assistant bubble</code></pre>
+</section>
+</section>
+<section id="prediction-is-not-the-same-as-truth" class="level2">
+<h2 class="anchored" data-anchor-id="prediction-is-not-the-same-as-truth">Prediction is not the same as truth</h2>
+<p>A text-generation model predicts plausible text from its learned patterns and the provided context. It is not automatically searching a trusted source, proving each statement, or checking the result against reality.</p>
+<p>This leads to an important rule:</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Fluent does not mean factual">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Fluent does not mean factual
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A response can sound clear and confident while still being incomplete, outdated, or incorrect. Treat generated text as model output, not guaranteed truth.</p>
+</div>
+</div>
+<p>The application should communicate limitations honestly, especially when a wrong answer could affect health, money, safety, or important decisions.</p>
+</section>
+<section id="guided-activity-identify-each-part" class="level2">
+<h2 class="anchored" data-anchor-id="guided-activity-identify-each-part">Guided activity: identify each part</h2>
+<p>Consider this interaction:</p>
+<pre class="text"><code>The user types: “Summarise why local inference can improve privacy.”
+The app sends the text to a model already stored on the phone.
+The model produces a short paragraph.
+The app displays that paragraph in a chat bubble.</code></pre>
+<p>Match each item to its role:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The React Native chat screen</td>
+<td>Application</td>
+</tr>
+<tr class="even">
+<td>“Summarise why local inference can improve privacy.”</td>
+<td>Prompt</td>
+</tr>
+<tr class="odd">
+<td>The trained Gemma file</td>
+<td>Model</td>
+</tr>
+<tr class="even">
+<td>Running the model with that prompt</td>
+<td>Inference</td>
+</tr>
+<tr class="odd">
+<td>The generated paragraph</td>
+<td>Output</td>
+</tr>
+</tbody>
+</table>
+<p>Now compare it with Chapter 1. The chat screen is still the application and the user text is still the input, but <code>createMockReply</code> applies developer-written rules. No trained model performs inference.</p>
+</section>
+<section id="common-misconceptions" class="level2">
+<h2 class="anchored" data-anchor-id="common-misconceptions">Common misconceptions</h2>
+<section id="the-chat-screen-is-the-ai" class="level3">
+<h3 class="anchored" data-anchor-id="the-chat-screen-is-the-ai">“The chat screen is the AI”</h3>
+<p>The screen is an interface. It can display mocked text, locally generated text, or text returned by a remote service. Its appearance does not tell us how the response was produced.</p>
+</section>
+<section id="machine-learning-and-ai-mean-exactly-the-same-thing" class="level3">
+<h3 class="anchored" data-anchor-id="machine-learning-and-ai-mean-exactly-the-same-thing">“Machine learning and AI mean exactly the same thing”</h3>
+<p>Machine learning is a major approach within AI, but AI is the broader term.</p>
+</section>
+<section id="a-model-is-continuously-training-while-i-chat" class="level3">
+<h3 class="anchored" data-anchor-id="a-model-is-continuously-training-while-i-chat">“A model is continuously training while I chat”</h3>
+<p>Normal inference uses an already trained model. A conversation can provide temporary context without changing the model’s trained weights.</p>
+</section>
+<section id="generated-text-must-come-from-a-stored-answer" class="level3">
+<h3 class="anchored" data-anchor-id="generated-text-must-come-from-a-stored-answer">“Generated text must come from a stored answer”</h3>
+<p>A generative model creates a sequence from learned patterns and the input context. It is not limited to a small set of responses written into our application.</p>
+</section>
+<section id="a-confident-answer-means-the-model-knows-the-fact" class="level3">
+<h3 class="anchored" data-anchor-id="a-confident-answer-means-the-model-knows-the-fact">“A confident answer means the model knows the fact”</h3>
+<p>Confidence in wording is not evidence of accuracy. Important claims still need verification.</p>
+</section>
+</section>
+<section id="run-and-observe" class="level2">
+<h2 class="anchored" data-anchor-id="run-and-observe">Run and observe</h2>
+<p>Open the Chapter 1 app and complete this checklist:</p>
+<ol type="1">
+<li>Ask the mock assistant, “What is React Native?”</li>
+<li>Ask the same question with different capitalization.</li>
+<li>Ask a similar question without the exact words <code>react native</code>.</li>
+<li>Locate the condition that chose each response in <code>mockAssistant.ts</code>.</li>
+<li>Explain why the delay created by <code>setTimeout</code> simulates waiting but is not inference.</li>
+<li>Identify the exact function we will eventually replace with a real model call.</li>
+</ol>
+<p>You should be able to connect every visible response to a branch in the source code. That is the evidence that the current assistant is rule-based and mocked.</p>
+</section>
+<section id="what-we-learned" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-learned">What we learned</h2>
+<ul>
+<li>AI is the broad field of building systems that perform tasks associated with intelligence.</li>
+<li>Machine learning builds models by finding patterns in examples rather than requiring a hand-written rule for every case.</li>
+<li>Generative AI produces new content; our app will use it to generate text.</li>
+<li>A model is a learned mathematical system, not the complete application.</li>
+<li>A prompt is input, inference is the act of running the model, and output is the result.</li>
+<li>The Chapter 1 mock imitates an asynchronous model boundary but does not perform AI inference.</li>
+<li>Generated text can be plausible without being correct.</li>
+</ul>
+</section>
+<section id="exercise" class="level2">
+<h2 class="anchored" data-anchor-id="exercise">Exercise</h2>
+<p>For each item below, label it <strong>application</strong>, <strong>model</strong>, <strong>prompt</strong>, <strong>inference</strong>, or <strong>output</strong>:</p>
+<ol type="1">
+<li>Gemma 4 E2B</li>
+<li>“Write a friendly welcome message.”</li>
+<li>The React Native chat screen</li>
+<li>Running the trained model on the phone</li>
+<li>The welcome message returned to the app</li>
+</ol>
+<p>Then write two or three sentences explaining why our <code>createMockReply</code> function is traditional rule-based software rather than a trained generative model.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Check your answers">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Check your answers
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Model:</strong> Gemma 4 E2B is the trained model used to generate output.</li>
+<li><strong>Prompt:</strong> “Write a friendly welcome message” is the instruction given to the model.</li>
+<li><strong>Application:</strong> The React Native chat screen collects input and displays the conversation.</li>
+<li><strong>Inference:</strong> Running the trained model on the phone uses the model with new input.</li>
+<li><strong>Output:</strong> The returned welcome message is the result produced by inference.</li>
+</ol>
+<p><code>createMockReply</code> is rule-based because a developer wrote the conditions and response patterns directly in the application code. It does not run a trained model or use learned language patterns to generate its reply.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="chapter-checkpoint" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-checkpoint">Chapter checkpoint</h2>
+<p>This is a theory chapter, so no application code needs to change. Before continuing, confirm that you can explain how the application, prompt, model, inference, and output relate to one another:</p>
+<pre class="text"><code>Prompt + trained model → inference → output
+                                      ↓
+                         displayed by the application</code></pre>
+<p>Keep the source-code checkpoint from Chapter 1:</p>
+<pre class="text"><code>chapter-01-mock-chat-complete</code></pre>
+<p>In the next chapter, we will prepare the two-screen project structure and add model-status placeholders without downloading or running Gemma yet.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../book/01-build-mock-chat-ui.html" class="pagination-link" aria-label="Build the Chat Screen">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Build the Chat Screen</span></span>
+      </a>
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

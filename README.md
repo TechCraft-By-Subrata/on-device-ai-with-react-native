@@ -31,7 +31,7 @@ The series alternates short theory lessons with practical app milestones so lear
 | Chapter | Type | Outcome |
 |---|---|---|
 | [Build the Chat Screen](https://techcraft-by-subrata.github.io/on-device-ai-with-react-native/book/01-build-mock-chat-ui.html) | Practical | Build the custom chat UI and connect it to mocked responses. |
-| AI and Generative AI Fundamentals | Theory | Understand the difference between the app, model, prompt, inference, and output. |
+| [AI and Generative AI Fundamentals](https://techcraft-by-subrata.github.io/on-device-ai-with-react-native/book/02-ai-generative-ai-fundamentals.html) | Theory | Understand the difference between the app, model, prompt, inference, and output. |
 | Prepare the Mobile AI Project | Practical | Structure the two-screen app and add model-status placeholders. |
 | Language Models, Tokens, and Quantization | Theory | Learn the vocabulary needed to work with an on-device model. |
 | Build the Model Management Screen | Practical | Download, check, load, and remove the model. |
